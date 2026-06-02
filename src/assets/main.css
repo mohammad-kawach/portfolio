@@ -176,6 +176,103 @@
   background-color: #e0e0e0;
 }
 
+.experience-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.experience-project,
+.project-card {
+  border: 1px solid rgba(189, 93, 56, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.experience-project-dark,
+.project-card-dark {
+  background: #202325;
+  border-color: rgba(195, 190, 182, 0.18);
+  color: var(--dark-theme-font-color);
+}
+
+.experience-project-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 0.25rem;
+  padding: 0.35rem;
+  background: rgba(33, 37, 41, 0.04);
+}
+
+.experience-project-images img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.experience-project-body {
+  padding: 1rem;
+}
+
+.experience-project-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-card .card-title {
+  font-size: 1.35rem;
+}
+
+.project-ml-visual {
+  min-height: 160px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 52px 1fr 86px;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #263238, #44515a);
+  color: #fff;
+}
+
+.project-ml-node,
+.project-ml-output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  min-height: 48px;
+  font-weight: 700;
+}
+
+.project-ml-output {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.project-ml-bar {
+  grid-column: 2;
+  height: 12px;
+  border-radius: 999px;
+  background: #bd5d38;
+}
+
+.project-ml-bar-one {
+  width: 92%;
+}
+
+.project-ml-bar-two {
+  width: 68%;
+}
+
+.project-ml-bar-three {
+  width: 44%;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

@@ -86,6 +86,11 @@ const Navigation = () => {
             </a>
           </li>
           <li className="nav-item">
+            <a className="nav-link js-scroll-trigger" href="#projects">
+              {t("Projects")}
+            </a>
+          </li>
+          <li className="nav-item">
             <a className="nav-link js-scroll-trigger" href="#education">
               {t("Education")}
             </a>
@@ -97,7 +102,7 @@ const Navigation = () => {
           </li>
           <li className="nav-item">
             <a className="nav-link js-scroll-trigger" href="#interests">
-              Interests
+              {t("Interests")}
             </a>
           </li>
           <li className="nav-item">

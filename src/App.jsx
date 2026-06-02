@@ -26,7 +26,7 @@ function App() {
     const storedLanguage = localStorage.getItem("language") || "en";
     toggleLanguage(storedLanguage);
     i18n.changeLanguage(storedLanguage);
-  }, []);
+  }, [toggleLanguage]);
 
   return (
     <>
@@ -41,8 +41,8 @@ function App() {
           <hr className="m-0" />
           <Experience />
           <hr className="m-0" />
-          <Projects display="d-none" />
-          <hr className="m-0 d-none" />
+          <Projects />
+          <hr className="m-0" />
           <Certificates display="d-none" />
           <hr className="m-0 d-none" />
           <Education />

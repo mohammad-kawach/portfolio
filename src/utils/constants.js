@@ -1,3 +1,8 @@
+import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
+import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
+import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
+import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
+
 export const socialIcons = [
   {
     // CV
@@ -27,6 +32,33 @@ export const socialIcons = [
 ];
 
 export const WORK_EXPERIENCE = {
+  PROSALDO_GMBH: {
+    COMPANY_NAME: "ProSaldo GmbH",
+    LOCATION: "PROSALDO_GMBH_LOCATION",
+    POSITION: "PROSALDO_GMBH_POSITION",
+    DESCRIPTION: "PROSALDO_GMBH_DESCRIPTION",
+    PERIOD: "PROSALDO_GMBH_PERIOD",
+    PROJECTS: [
+      {
+        NAME: "PROSALDO_MONKEY_OFFICE_PROJECT_NAME",
+        DESCRIPTION: "PROSALDO_MONKEY_OFFICE_PROJECT_DESCRIPTION",
+        URL: "https://www.monkey-office.de/products/monkeyoffice/index.php",
+        IMAGES: [monkeyOfficeSales, monkeyOfficeDashboard, monkeyOfficeProjects],
+        ALT: "PROSALDO_MONKEY_OFFICE_IMAGE_ALT",
+      },
+      {
+        NAME: "PROSALDO_MONKEY_REISEKOSTEN_PROJECT_NAME",
+        DESCRIPTION: "PROSALDO_MONKEY_REISEKOSTEN_PROJECT_DESCRIPTION",
+        URL: "https://www.monkey-office.de/products/monkeyreisekosten/index.php",
+        IMAGES: [monkeyReisekosten],
+        ALT: "PROSALDO_MONKEY_REISEKOSTEN_IMAGE_ALT",
+      },
+      {
+        NAME: "PROSALDO_INTERNAL_PROJECTS_NAME",
+        DESCRIPTION: "PROSALDO_INTERNAL_PROJECTS_DESCRIPTION",
+      },
+    ],
+  },
   AUDIOTAKES_GMBH: {
     COMPANY_NAME: "Audiotakes GmbH",
     LOCATION: "AUDIOTAKES_GMBH_LOCATION",
