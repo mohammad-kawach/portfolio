@@ -13,7 +13,7 @@ const Contact = () => {
         <h2 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-3`}>
           {t("ContactMe")}
         </h2>
-        <div className="subheading mb-3">{t("sendMeMessage")}</div>
+        <p className="section-intro">{t("sendMeMessage")}</p>
         <ContactForm />
       </div>
     </section>

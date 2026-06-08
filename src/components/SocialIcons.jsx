@@ -10,8 +10,10 @@ const SocialIcons = () => {
           href={socialIcon.href}
           rel="noreferrer"
           target="_blank"
+          aria-label={socialIcon.label}
+          title={socialIcon.label}
         >
-          <i className={socialIcon.iconClass}></i>
+          <i className={socialIcon.iconClass} aria-hidden="true"></i>
         </a>
       ))}
     </div>

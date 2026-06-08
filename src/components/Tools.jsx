@@ -7,88 +7,60 @@ import linux from "../assets/icons/linux.png";
 import mui from "../assets/icons/material-ui.svg";
 import mysql from "../assets/icons/mysql.png";
 import nextjs from "../assets/icons/next-js.svg";
+import { useTranslation } from "react-i18next";
 
 const Tools = () => {
+  const { t } = useTranslation();
+
+  const tools = [
+    { label: "HTML5", iconClass: "fab fa-html5" },
+    { label: "CSS3", iconClass: "fab fa-css3-alt" },
+    { label: "JavaScript", iconClass: "fab fa-js-square" },
+    { label: "TypeScript", image: typescript },
+    { label: "React", iconClass: "fab fa-react" },
+    { label: "Next.js", image: nextjs, imageClass: "nextjs-icon" },
+    { label: "Redux", image: redux },
+    { label: "Material UI", image: mui, itemClass: "tool-icon" },
+    { label: "Node.js", iconClass: "fab fa-node-js" },
+    { label: "Bootstrap", image: bootstrap },
+    { label: "Tailwind CSS", image: tailwind },
+    { label: "Sass", iconClass: "fab fa-sass" },
+    { label: "Less", iconClass: "fab fa-less" },
+    { label: "WordPress", iconClass: "fab fa-wordpress" },
+    { label: "npm", iconClass: "fab fa-npm" },
+    { label: "Java", iconClass: "fab fa-java" },
+    { label: "Databases", iconClass: "fas fa-database" },
+    { label: "PHP", iconClass: "fab fa-php" },
+    { label: "GitHub", iconClass: "fab fa-github" },
+    { label: "Git", iconClass: "fab fa-git" },
+    { label: "Python", iconClass: "fab fa-python" },
+    { label: "C++", image: cpp },
+    { label: "Linux", image: linux },
+    { label: "MySQL", image: mysql },
+  ];
+
   return (
     <>
-      <div className="subheading mb-3">Programming Languages & Tools</div>
+      <div className="subheading mb-3">{t("ProgrammingLanguages&Tools")}</div>
       <ul className="list-inline dev-icons grid-icons">
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-html5"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-css3-alt"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-js-square"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <img src={typescript} alt="icon" />
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-react"></i>
-        </li>
-        <li className="list-inline-item inline-flex tool-icon">
-          <img className="nextjs-icon" src={nextjs} alt="icon" />
-        </li>
-        <li className="list-inline-item inline-flex">
-          <img src={redux} alt="icon" />
-        </li>
-        <li className="list-inline-item inline-flex tool-icon">
-          <img src={mui} alt="icon" />
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-node-js"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <img src={bootstrap} alt="icon" />
-        </li>
-        <li className="list-inline-item inline-flex">
-          <img src={tailwind} alt="icon" />
-        </li>
-
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-sass"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-less"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-wordpress"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-npm"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-java"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fas fa-database"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-php"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-github"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-git"></i>
-        </li>
-        <li className="list-inline-item inline-flex">
-          <i className="fab fa-python"></i>
-        </li>
-
-        <li className="list-inline-item inline-flex">
-          <img src={cpp} alt="icon" />
-        </li>
-        <li className="list-inline-item inline-flex">
-          <img src={linux} alt="icon" />
-        </li>
-        
-
-        <li className="list-inline-item inline-flex">
-          <img src={mysql} alt="icon" />
-        </li>
+        {tools.map((tool) => (
+          <li
+            className={`list-inline-item inline-flex ${tool.itemClass || ""}`}
+            key={tool.label}
+            title={tool.label}
+            aria-label={tool.label}
+          >
+            {tool.image ? (
+              <img
+                className={tool.imageClass || ""}
+                src={tool.image}
+                alt={tool.label}
+              />
+            ) : (
+              <i className={tool.iconClass} aria-hidden="true"></i>
+            )}
+          </li>
+        ))}
       </ul>
     </>
   );

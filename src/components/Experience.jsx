@@ -1,15 +1,17 @@
 import useThemeStore from "../store/useThemeStore";
 import ExperienceCompany from "./ExperienceCompany";
 import { WORK_EXPERIENCE } from "../utils/constants";
+import { useTranslation } from "react-i18next";
 
 const Experience = () => {
   const { theme } = useThemeStore();
+  const { t } = useTranslation();
 
   return (
     <section className="resume-section" id="experience">
       <div className="resume-section-content">
         <h2 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-5`}>
-          Experience
+          {t("Experience")}
         </h2>
         {Object.entries(WORK_EXPERIENCE).map(([key, experience]) => (
           <ExperienceCompany

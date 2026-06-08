@@ -3,7 +3,7 @@ import useLanguageStore from "../store/useLanguageStore";
 import { useTranslation } from "react-i18next";
 
 export const Language = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   const [showOptions, setShowOptions] = useState(false);
 
@@ -20,26 +20,39 @@ export const Language = () => {
 
   return (
     <div>
-      <div className="language-selection" onClick={toggleOptions}>
-        <i className="fa-solid fa-language fa-2x"></i>
-      </div>
+      <button
+        className="language-selection"
+        onClick={toggleOptions}
+        type="button"
+        aria-label={t("LanguageSelector")}
+        aria-expanded={showOptions}
+        aria-controls="language-options"
+      >
+        <i className="fa-solid fa-language fa-2x" aria-hidden="true"></i>
+      </button>
       {showOptions && (
-        <div className="language-options">
+        <div className="language-options" id="language-options" role="menu">
           <button
+            type="button"
+            className={i18n.language === "en" ? "active" : ""}
+            aria-pressed={i18n.language === "en"}
             onClick={() => {
               toggleOptions();
               changeLanguage("en");
             }}
           >
-            English
+            {t("SwitchToEnglish")}
           </button>
           <button
+            type="button"
+            className={i18n.language === "de" ? "active" : ""}
+            aria-pressed={i18n.language === "de"}
             onClick={() => {
               toggleOptions();
               changeLanguage("de");
             }}
           >
-            Deutsch
+            {t("SwitchToGerman")}
           </button>
         </div>
       )}

@@ -5,29 +5,34 @@ import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
 
 export const socialIcons = [
   {
-    // CV
     href: "https://drive.google.com/file/d/1Y8QL9BeriG5UOwhpvviAQ7f9-48KTod-/view?usp=sharing",
     iconClass: "fas fa-file-alt",
+    label: "CV",
   },
   {
     href: "https://www.linkedin.com/in/mohammad-kawach/",
     iconClass: "fab fa-linkedin-in",
+    label: "LinkedIn",
   },
   {
     href: "https://github.com/mohammad-kawach/",
     iconClass: "fab fa-github",
+    label: "GitHub",
   },
   {
     href: "https://telegram.me/Mohammad_Kawash",
     iconClass: "fab fa-telegram",
+    label: "Telegram",
   },
   {
     href: "https://wa.me/+963954250979",
     iconClass: "fab fa-whatsapp",
+    label: "WhatsApp",
   },
   {
     href: "https://www.codewars.com/users/mohammad-kawash",
     iconClass: "fas fa-code",
+    label: "Codewars",
   },
 ];
 
@@ -173,8 +178,8 @@ export const MINOR_SKILLS = [
 ];
 
 export const WORKFLOW = [
-  "Mobile-First, Responsive Design",
-  "Cross Browser Testing & Debugging",
-  "Cross Functional Teams",
-  "Agile Development & Scrum",
+  "Mobile-First",
+  "CrossBrowser",
+  "CrossFunctional",
+  "AgileScrum",
 ];

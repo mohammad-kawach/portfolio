@@ -16,10 +16,10 @@ import Projects from "./components/Projects";
 
 function App() {
   const { theme } = useThemeStore();
-  const { toggleLanguage } = useLanguageStore();
+  const { language, toggleLanguage } = useLanguageStore();
 
   useEffect(() => {
-    document.body.className = theme === "dark" ? "dark-theme" : "";
+    document.body.classList.toggle("dark-theme", theme === "dark");
   }, [theme]);
 
   useEffect(() => {
@@ -28,15 +28,20 @@ function App() {
     i18n.changeLanguage(storedLanguage);
   }, [toggleLanguage]);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }, [language]);
+
   return (
     <>
       <Navigation />
-      <div
+      <main
         className={`${
           theme === "dark" ? "dark-theme" : ""
         } container-fluid p-0`}
       >
-        <div>
+        <div className="page-shell">
           <About />
           <hr className="m-0" />
           <Experience />
@@ -56,7 +61,7 @@ function App() {
           <Contact />
           <Language />
         </div>
-      </div>
+      </main>
     </>
   );
 }

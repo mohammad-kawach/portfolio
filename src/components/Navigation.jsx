@@ -1,51 +1,21 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import personal from "../assets/img/profile-pic.png";
 import ThemeToggler from "./ThemeToggler";
 import { useTranslation } from "react-i18next";
 
 const Navigation = () => {
   const { t } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    // Collapse responsive navbar when a nav item is clicked
-    const navbarToggler = document.body.querySelector(".navbar-toggler");
-    const navbarCollapse = document.getElementById("navbarResponsive");
-    const responsiveNavItems = Array.from(
-      document.querySelectorAll("#navbarResponsive .nav-link")
-    );
-
-    // Handle nav item clicks
-    responsiveNavItems.forEach((responsiveNavItem) => {
-      responsiveNavItem.addEventListener("click", () => {
-        if (window.getComputedStyle(navbarToggler).display !== "none") {
-          navbarToggler.click();
-        }
-      });
-    });
-
-    // Handle clicks outside the navbar
-    const handleClickOutside = (event) => {
-      if (
-        navbarCollapse &&
-        !navbarCollapse.contains(event.target) &&
-        !navbarToggler.contains(event.target) &&
-        navbarCollapse.classList.contains("show") // Only close if navbar is expanded
-      ) {
-        navbarToggler.click();
-      }
-    };
-
-    // Add click event listener to document
-    document.addEventListener("click", handleClickOutside);
-
-    // Cleanup function to remove event listeners
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-      responsiveNavItems.forEach((item) => {
-        item.removeEventListener("click", () => {});
-      });
-    };
-  }, []);
+  const navItems = [
+    { href: "#about", label: t("About") },
+    { href: "#experience", label: t("Experience") },
+    { href: "#projects", label: t("Projects") },
+    { href: "#education", label: t("Education") },
+    { href: "#skills", label: t("Skills") },
+    { href: "#interests", label: t("Interests") },
+    { href: "#contact", label: t("Contact_Me") },
+  ];
 
   return (
     <nav
@@ -58,59 +28,37 @@ const Navigation = () => {
           <img
             className="img-fluid img-profile rounded-circle mx-auto mb-2"
             src={personal}
-            alt="personal-photo"
+            alt={t("profilePhotoAlt")}
           />
         </span>
       </a>
       <button
         className="navbar-toggler"
         type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarResponsive"
         aria-controls="navbarResponsive"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-expanded={isOpen}
+        aria-label={t("ToggleNavigation")}
+        onClick={() => setIsOpen((current) => !current)}
       >
         <span className="navbar-toggler-icon"></span>
       </button>
-      <div className="collapse navbar-collapse" id="navbarResponsive">
+      <div
+        className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
+        id="navbarResponsive"
+      >
         <ul className="navbar-nav">
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#about">
-              {t("About")}
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#experience">
-              {t("Experience")}
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#projects">
-              {t("Projects")}
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#education">
-              {t("Education")}
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#skills">
-              {t("Skills")}
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#interests">
-              {t("Interests")}
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link js-scroll-trigger" href="#contact">
-              {t("Contact_Me")}
-            </a>
-          </li>
-          <li className="nav-item">
+          {navItems.map((item) => (
+            <li className="nav-item" key={item.href}>
+              <a
+                className="nav-link js-scroll-trigger"
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li className="nav-item nav-utility">
             <ThemeToggler />
           </li>
         </ul>

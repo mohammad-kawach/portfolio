@@ -1,6 +1,10 @@
 import { useTranslation } from "react-i18next";
 import PropTypes from "prop-types";
 import useThemeStore from "../store/useThemeStore";
+import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
+import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
+import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
+import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
 
 const Projects = ({ display = "" }) => {
   const { t } = useTranslation();
@@ -8,10 +12,33 @@ const Projects = ({ display = "" }) => {
 
   const projects = [
     {
-      title: "InfluenceNet Mini / Power Index Learning",
+      title: t("powerIndexLearning.title"),
       description: t("powerIndexLearning.description"),
       technologies: ["Python", "NumPy", "Pandas", "Matplotlib", "ML"],
-      githubLink: "https://github.com/mohammad-kawach/power-index-learning",
+      metric: t("powerIndexLearning.metric"),
+      visual: "ml",
+      link: "https://github.com/mohammad-kawach/power-index-learning",
+      linkLabel: t("ViewCode"),
+    },
+    {
+      title: t("projectMonkeyOffice.title"),
+      description: t("projectMonkeyOffice.description"),
+      technologies: ["Accounting", "E-invoice", "DATEV", "Product UX"],
+      metric: t("projectMonkeyOffice.metric"),
+      images: [monkeyOfficeSales, monkeyOfficeDashboard, monkeyOfficeProjects],
+      link: "https://www.monkey-office.de/products/monkeyoffice/index.php",
+      linkLabel: t("ViewProject"),
+      alt: t("PROSALDO_MONKEY_OFFICE_IMAGE_ALT"),
+    },
+    {
+      title: t("projectMonkeyReisekosten.title"),
+      description: t("projectMonkeyReisekosten.description"),
+      technologies: ["Travel expenses", "Mileage logs", "Reports", "Exports"],
+      metric: t("projectMonkeyReisekosten.metric"),
+      images: [monkeyReisekosten],
+      link: "https://www.monkey-office.de/products/monkeyreisekosten/index.php",
+      linkLabel: t("ViewProject"),
+      alt: t("PROSALDO_MONKEY_REISEKOSTEN_IMAGE_ALT"),
     },
   ];
 
@@ -21,22 +48,37 @@ const Projects = ({ display = "" }) => {
         <h2 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-5`}>
           {t("Projects")}
         </h2>
+        <p className="section-intro">{t("ProjectsIntro")}</p>
         <div className="row">
           {projects.map((project, index) => (
-            <div key={index} className="col-md-6 mb-4">
+            <div key={project.title} className="col-lg-4 col-md-6 mb-4">
               <div
                 className={`card project-card h-100 ${
                   theme === "dark" ? "project-card-dark" : ""
                 }`}
               >
-                <div className="project-ml-visual" aria-hidden="true">
-                  <div className="project-ml-node">q</div>
-                  <div className="project-ml-bar project-ml-bar-one"></div>
-                  <div className="project-ml-bar project-ml-bar-two"></div>
-                  <div className="project-ml-bar project-ml-bar-three"></div>
-                  <div className="project-ml-output">0.018 MAE</div>
-                </div>
+                {project.visual === "ml" ? (
+                  <div className="project-ml-visual" aria-hidden="true">
+                    <div className="project-ml-node">q</div>
+                    <div className="project-ml-bar project-ml-bar-one"></div>
+                    <div className="project-ml-bar project-ml-bar-two"></div>
+                    <div className="project-ml-bar project-ml-bar-three"></div>
+                    <div className="project-ml-output">{project.metric}</div>
+                  </div>
+                ) : (
+                  <div className="project-image-strip">
+                    {project.images.map((image) => (
+                      <img
+                        src={image}
+                        alt={project.alt}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        key={image}
+                      />
+                    ))}
+                  </div>
+                )}
                 <div className="card-body">
+                  <div className="project-card-meta">{project.metric}</div>
                   <h5 className="card-title">{project.title}</h5>
                   <p className="card-text">{project.description}</p>
                   <div className="technologies mb-3">
@@ -48,12 +90,12 @@ const Projects = ({ display = "" }) => {
                   </div>
                   <div className="d-flex justify-content-end">
                     <a
-                      href={project.githubLink}
-                      className="btn btn-secondary"
+                      href={project.link}
+                      className="btn btn-secondary project-link-button"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {t("ViewCode")}
+                      {project.linkLabel}
                     </a>
                   </div>
                 </div>

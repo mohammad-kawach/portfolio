@@ -9,7 +9,7 @@ const MySkills = (props) => {
           return (
             <li key={key} className="grid-item">
               <span className="fa-li">
-                <i className="fas fa-check"></i>
+                <i className="fas fa-check" aria-hidden="true"></i>
               </span>
               {skill}
             </li>

@@ -1,17 +1,15 @@
-import create from "zustand";
+import { create } from "zustand";
 
 const useLanguageStore = create((set) => {
-// Read the language from localStorage when the store is initialized
-const storedLanguage = localStorage.getItem("language") || "en";
-console.log("Initial language from localStorage:", storedLanguage);
+  const storedLanguage = localStorage.getItem("language") || "en";
 
-return {
-  language: storedLanguage,
-  toggleLanguage: (lang) => {
-    localStorage.setItem("language", lang); // Save the new language to localStorage
-    set({ language: lang }); // Update the language in the store
-  },
-};
+  return {
+    language: storedLanguage,
+    toggleLanguage: (lang) => {
+      localStorage.setItem("language", lang);
+      set({ language: lang });
+    },
+  };
 });
 
 export default useLanguageStore;
