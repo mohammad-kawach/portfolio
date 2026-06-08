@@ -24,6 +24,12 @@ const About = () => {
     },
   ];
 
+  const heroMeta = [
+    t("CurrentRoleText"),
+    t("BasedInText"),
+    t("CurrentFocusText"),
+  ];
+
   return (
     <section className="resume-section hero-section" id="about">
       <div className="resume-section-content">
@@ -52,6 +58,11 @@ const About = () => {
                 </div>
               </div>
             </div>
+            <ul className="hero-meta" aria-label={t("ProfileSummary")}>
+              {heroMeta.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             <p className="lead hero-lead mb-4">{t("aboutMe")}</p>
             <div className="hero-actions mb-4">
               <a className="btn btn-primary" href="#projects">
@@ -80,34 +91,6 @@ const About = () => {
             <CodewarsBadge />
             <SocialIcons />
           </div>
-          <aside
-            className={`hero-profile ${
-              theme === "dark" ? "hero-profile-dark" : ""
-            }`}
-            aria-label={t("ProfileSummary")}
-          >
-            <div className="hero-profile-photo">
-              <img
-                className="img-fluid"
-                src={personal}
-                alt={t("profilePhotoAlt")}
-              />
-            </div>
-            <div className="profile-card-body">
-              <div>
-                <span>{t("CurrentRole")}</span>
-                <strong>{t("CurrentRoleText")}</strong>
-              </div>
-              <div>
-                <span>{t("BasedIn")}</span>
-                <strong>{t("BasedInText")}</strong>
-              </div>
-              <div>
-                <span>{t("CurrentFocus")}</span>
-                <strong>{t("CurrentFocusText")}</strong>
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 # Mohammad Kawash Portfolio
 
-Software developer and front-end developer portfolio built with React and Vite.
+Full-stack software developer portfolio built with React and Vite.
 
 Live site: <a href="https://mohammadkawash.vercel.app/" target="_blank">mohammadkawash.vercel.app</a>
 
