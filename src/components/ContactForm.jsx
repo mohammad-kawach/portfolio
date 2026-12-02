@@ -1,4 +1,5 @@
-import emailjs from "emailjs-com";
+import styles from "../styles/Portfolio.module.css";
+import emailjs from "@emailjs/browser";
 import { useForm } from "react-hook-form";
 import useThemeStore from "../store/useThemeStore";
 import { EMAILJS_CONFIGURATION } from "../utils/EmailJSConfiguration";
@@ -39,7 +40,7 @@ function ContactForm() {
         EMAILJS_CONFIGURATION.SERVICE_ID,
         EMAILJS_CONFIGURATION.TEMPLATE_ID,
         { from_name: data.name, message: data.message, reply_to: data.email },
-        EMAILJS_CONFIGURATION.USER_ID
+        { publicKey: EMAILJS_CONFIGURATION.USER_ID }
       );
       setMessageSentSuccessfullyAlert(t("EmailThanking"));
       reset();
@@ -68,40 +69,40 @@ function ContactForm() {
     <>
       {messageSentSuccessfullyAlert && (
         <div
-          className="alert alert-info d-flex justify-content-between"
+          className={`${styles.alert} ${styles["alert-info"]} ${styles["d-flex"]} ${styles["justify-content-between"]}`}
           role="status"
         >
           {messageSentSuccessfullyAlert}
           <button
-            className="alert-close"
+            className={styles["alert-close"]}
             onClick={closeSuccessAlert}
             type="button"
             aria-label={t("CloseAlert")}
           >
-            <span className="fa fa-close fa-lg" aria-hidden="true"></span>
+            <span className={"fa" + " " + "fa-close" + " " + "fa-lg"} aria-hidden="true"></span>
           </button>
         </div>
       )}
       {messageNotSentAlert && (
         <div
-          className="alert alert-danger d-flex justify-content-between"
+          className={`${styles.alert} ${styles["alert-danger"]} ${styles["d-flex"]} ${styles["justify-content-between"]}`}
           role="alert"
         >
           {messageNotSentAlert}
           <button
-            className="alert-close"
+            className={styles["alert-close"]}
             onClick={closeErrorAlert}
             type="button"
             aria-label={t("CloseAlert")}
           >
-            <span className="fa fa-close fa-lg" aria-hidden="true"></span>
+            <span className={"fa" + " " + "fa-close" + " " + "fa-lg"} aria-hidden="true"></span>
           </button>
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="contact-form" noValidate>
-        <div className="sender-info">
-          <label className="visually-hidden" htmlFor="contact-name">
+      <form onSubmit={handleSubmit(onSubmit)} className={styles["contact-form"]} noValidate>
+        <div className={styles["sender-info"]}>
+          <label className={styles["visually-hidden"]} htmlFor="contact-name">
             {t("YourName")}
           </label>
           <input
@@ -113,7 +114,7 @@ function ContactForm() {
                 message: t("NameIsShortErr"),
               },
             })}
-            className={`${theme === "dark" ? "dark-theme-input" : ""}`}
+            className={`${theme === "dark" ? styles["dark-theme-input"] : ""}`}
             type="text"
             placeholder={t("YourName")}
             autoComplete="name"
@@ -121,9 +122,9 @@ function ContactForm() {
             aria-describedby={errors.name ? "contact-name-error" : undefined}
           />
           {errors.name && (
-            <p className="d-md-none error-msg">{errors.name.message}</p>
+            <p className={`${styles["d-md-none"]} ${styles["error-msg"]}`}>{errors.name.message}</p>
           )}
-          <label className="visually-hidden" htmlFor="contact-email">
+          <label className={styles["visually-hidden"]} htmlFor="contact-email">
             {t("YourEmail")}
           </label>
           <input
@@ -135,7 +136,7 @@ function ContactForm() {
                 message: t("InvalidEmailErr"),
               },
             })}
-            className={`${theme === "dark" ? "dark-theme-input" : ""}`}
+            className={`${theme === "dark" ? styles["dark-theme-input"] : ""}`}
             type="email"
             placeholder={t("YourEmail")}
             autoComplete="email"
@@ -143,22 +144,22 @@ function ContactForm() {
             aria-describedby={errors.email ? "contact-email-error" : undefined}
           />
           {errors.email && (
-            <p className="d-md-none error-msg">{errors.email.message}</p>
+            <p className={`${styles["d-md-none"]} ${styles["error-msg"]}`}>{errors.email.message}</p>
           )}
         </div>
-        <div className="errors d-none d-md-grid">
+        <div className={`${styles.errors} ${styles["d-none"]} ${styles["d-md-grid"]}`}>
           {errors.name && (
-            <span className="error-msg" id="contact-name-error">
+            <span className={styles["error-msg"]} id="contact-name-error">
               {errors.name.message}
             </span>
           )}
           {errors.email && (
-            <span className="error-msg" id="contact-email-error">
+            <span className={styles["error-msg"]} id="contact-email-error">
               {errors.email.message}
             </span>
           )}
         </div>
-        <label className="visually-hidden" htmlFor="contact-message">
+        <label className={styles["visually-hidden"]} htmlFor="contact-message">
           {t("YourMessage")}
         </label>
         <textarea
@@ -170,7 +171,7 @@ function ContactForm() {
               message: t("MsgIsShortErr"),
             },
           })}
-          className={`${theme === "dark" ? "dark-theme-input" : ""} message`}
+          className={`${theme === "dark" ? styles["dark-theme-input"] : ""} ${styles.message}`}
           placeholder={t("YourMessage")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={
@@ -179,13 +180,13 @@ function ContactForm() {
         />
 
         {errors.message && (
-          <p className="error-msg mb-4 mt-2" id="contact-message-error">
+          <p className={`${styles["error-msg"]} ${styles["mb-4"]} ${styles["mt-2"]}`} id="contact-message-error">
             {errors.message.message}
           </p>
         )}
-        <div className="sending">
+        <div className={styles.sending}>
           <button
-            className="btn btn-primary"
+            className={`${styles.btn} ${styles["btn-primary"]}`}
             type="submit"
             disabled={!isDirty || isSending || isSubmitting}
           >

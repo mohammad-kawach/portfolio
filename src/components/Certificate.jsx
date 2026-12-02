@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import PropTypes from "prop-types";
 import useThemeStore from "../store/useThemeStore";
 import { useTranslation } from "react-i18next";
@@ -8,12 +9,12 @@ const ExperienceCompany = (props) => {
   const { theme } = useThemeStore();
 
   return (
-    <div className="d-flex flex-column flex-md-row justify-content-between mb-5">
-      <div className="flex-grow-1">
-        <h3 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-0`}>
+    <div className={`${styles["d-flex"]} ${styles["flex-column"]} ${styles["flex-md-row"]} ${styles["justify-content-between"]} ${styles["mb-5"]}`}>
+      <div className={styles["flex-grow-1"]}>
+        <h3 className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["mb-0"]}`}>
           {props.certificateName}
         </h3>
-        <h5 className="subheading mb-2 text-primary">
+        <h5 className={`${styles.subheading} ${styles["mb-2"]} ${styles["text-primary"]}`}>
           {t(props.certificateSource)}
         </h5>
         {/* <div className="subheading mb-2 text-primary">{t(props.position)}</div> */}
@@ -22,7 +23,7 @@ const ExperienceCompany = (props) => {
         </div> */}
         <p>{t(props.description)}</p>
         <a
-          className="btn btn-secondary mb-3"
+          className={`${styles.btn} ${styles["btn-secondary"]} ${styles["mb-3"]}`}
           href={props.certificateURL}
           target="_blank"
           rel="noopener noreferrer"

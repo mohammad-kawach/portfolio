@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import typescript from "../assets/icons/typescript.svg";
 import bootstrap from "../assets/icons/bootstrap.png";
 import cpp from "../assets/icons/c++.png";
@@ -18,9 +19,9 @@ const Tools = () => {
     { label: "JavaScript", iconClass: "fab fa-js-square" },
     { label: "TypeScript", image: typescript },
     { label: "React", iconClass: "fab fa-react" },
-    { label: "Next.js", image: nextjs, imageClass: "nextjs-icon" },
+    { label: "Next.js", image: nextjs, imageClass: styles["nextjs-icon"] },
     { label: "Redux", image: redux },
-    { label: "Material UI", image: mui, itemClass: "tool-icon" },
+    { label: "Material UI", image: mui, itemClass: styles["tool-icon"] },
     { label: "Node.js", iconClass: "fab fa-node-js" },
     { label: "Bootstrap", image: bootstrap },
     { label: "Tailwind CSS", image: tailwind },
@@ -41,11 +42,11 @@ const Tools = () => {
 
   return (
     <>
-      <div className="subheading mb-3">{t("ProgrammingLanguages&Tools")}</div>
-      <ul className="list-inline dev-icons grid-icons">
+      <div className={`${styles.subheading} ${styles["mb-3"]}`}>{t("ProgrammingLanguages&Tools")}</div>
+      <ul className={`${styles["list-inline"]} ${styles["dev-icons"]} ${styles["grid-icons"]}`}>
         {tools.map((tool) => (
           <li
-            className={`list-inline-item inline-flex ${tool.itemClass || ""}`}
+            className={`${styles["list-inline-item"]} ${styles["inline-flex"]} ${tool.itemClass || ""}`}
             key={tool.label}
             title={tool.label}
             aria-label={tool.label}

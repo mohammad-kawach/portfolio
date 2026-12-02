@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import useThemeStore from "../store/useThemeStore";
 import ExperienceCompany from "./ExperienceCompany";
 import { WORK_EXPERIENCE } from "../utils/constants";
@@ -8,9 +9,9 @@ const Experience = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="resume-section" id="experience">
-      <div className="resume-section-content">
-        <h2 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-5`}>
+    <section className={styles["resume-section"]} id="experience">
+      <div className={styles["resume-section-content"]}>
+        <h2 className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["mb-5"]}`}>
           {t("Experience")}
         </h2>
         {Object.entries(WORK_EXPERIENCE).map(([key, experience]) => (

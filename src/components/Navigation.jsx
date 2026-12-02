@@ -1,4 +1,5 @@
-import { useState } from "react";
+import styles from "../styles/Portfolio.module.css";
+import { useEffect, useRef, useState } from "react";
 import personal from "../assets/img/profile-pic.png";
 import ThemeToggler from "./ThemeToggler";
 import { useTranslation } from "react-i18next";
@@ -6,6 +7,23 @@ import { useTranslation } from "react-i18next";
 const Navigation = () => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const navigationRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleOutsidePointerDown = (event) => {
+      if (navigationRef.current && !navigationRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointerDown, true);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointerDown, true);
+    };
+  }, [isOpen]);
 
   const navItems = [
     { href: "#about", label: t("About") },
@@ -19,38 +37,39 @@ const Navigation = () => {
 
   return (
     <nav
-      className="navbar navbar-expand-lg navbar-dark bg-primary fixed-top"
+      ref={navigationRef}
+      className={`${styles.navbar} ${styles["navbar-expand-lg"]} ${styles["navbar-dark"]} ${styles["bg-primary"]} ${styles["fixed-top"]}`}
       id="sideNav"
     >
-      <a className="navbar-brand js-scroll-trigger" href="#page-top">
-        <span className="d-block d-lg-none">Mohammad Kawash</span>
-        <span className="d-none d-lg-block">
+      <a className={styles["navbar-brand"] + " " + "js-scroll-trigger"} href="#page-top">
+        <span className={`${styles["d-block"]} ${styles["d-lg-none"]}`}>Mohammad Kawash</span>
+        <span className={`${styles["d-none"]} ${styles["d-lg-block"]}`}>
           <img
-            className="img-fluid img-profile rounded-circle mx-auto mb-2"
+            className={`${styles["img-fluid"]} ${styles["img-profile"]} ${styles["rounded-circle"]} ${styles["mx-auto"]} ${styles["mb-2"]}`}
             src={personal}
             alt={t("profilePhotoAlt")}
           />
         </span>
       </a>
       <button
-        className="navbar-toggler"
+        className={styles["navbar-toggler"]}
         type="button"
         aria-controls="navbarResponsive"
         aria-expanded={isOpen}
         aria-label={t("ToggleNavigation")}
         onClick={() => setIsOpen((current) => !current)}
       >
-        <span className="navbar-toggler-icon"></span>
+        <span className={styles["navbar-toggler-icon"]}></span>
       </button>
       <div
-        className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
+        className={`${styles.collapse} ${styles["navbar-collapse"]} ${isOpen ? styles.show : ""}`}
         id="navbarResponsive"
       >
-        <ul className="navbar-nav">
+        <ul className={styles["navbar-nav"]}>
           {navItems.map((item) => (
-            <li className="nav-item" key={item.href}>
+            <li className={styles["nav-item"]} key={item.href}>
               <a
-                className="nav-link js-scroll-trigger"
+                className={styles["nav-link"] + " " + "js-scroll-trigger"}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
               >
@@ -58,7 +77,7 @@ const Navigation = () => {
               </a>
             </li>
           ))}
-          <li className="nav-item nav-utility">
+          <li className={`${styles["nav-item"]} ${styles["nav-utility"]}`}>
             <ThemeToggler />
           </li>
         </ul>

@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import { useState } from "react";
 import useLanguageStore from "../store/useLanguageStore";
 import { useTranslation } from "react-i18next";
@@ -21,20 +22,20 @@ export const Language = () => {
   return (
     <div>
       <button
-        className="language-selection"
+        className={styles["language-selection"]}
         onClick={toggleOptions}
         type="button"
         aria-label={t("LanguageSelector")}
         aria-expanded={showOptions}
         aria-controls="language-options"
       >
-        <i className="fa-solid fa-language fa-2x" aria-hidden="true"></i>
+        <i className={"fa-solid" + " " + "fa-language" + " " + "fa-2x"} aria-hidden="true"></i>
       </button>
       {showOptions && (
-        <div className="language-options" id="language-options" role="menu">
+        <div className={styles["language-options"]} id="language-options" role="menu">
           <button
             type="button"
-            className={i18n.language === "en" ? "active" : ""}
+            className={i18n.language === "en" ? styles.active : ""}
             aria-pressed={i18n.language === "en"}
             onClick={() => {
               toggleOptions();
@@ -45,7 +46,7 @@ export const Language = () => {
           </button>
           <button
             type="button"
-            className={i18n.language === "de" ? "active" : ""}
+            className={i18n.language === "de" ? styles.active : ""}
             aria-pressed={i18n.language === "de"}
             onClick={() => {
               toggleOptions();

@@ -1,3 +1,4 @@
+import styles from "./styles/Portfolio.module.css";
 import About from "./components/About";
 import Navigation from "./components/Navigation";
 import Experience from "./components/Experience";
@@ -19,7 +20,7 @@ function App() {
   const { language, toggleLanguage } = useLanguageStore();
 
   useEffect(() => {
-    document.body.classList.toggle("dark-theme", theme === "dark");
+    document.body.classList.toggle(styles["dark-theme"], theme === "dark");
   }, [theme]);
 
   useEffect(() => {
@@ -37,27 +38,25 @@ function App() {
     <>
       <Navigation />
       <main
-        className={`${
-          theme === "dark" ? "dark-theme" : ""
-        } container-fluid p-0`}
+        className={`${theme === "dark" ? styles["dark-theme"] : ""} ${styles["container-fluid"]} ${styles["p-0"]}`}
       >
-        <div className="page-shell">
+        <div className={styles["page-shell"]}>
           <About />
-          <hr className="m-0" />
+          <hr className={styles["m-0"]} />
           <Experience />
-          <hr className="m-0" />
+          <hr className={styles["m-0"]} />
           <Projects />
-          <hr className="m-0" />
-          <Certificates display="d-none" />
-          <hr className="m-0 d-none" />
+          <hr className={styles["m-0"]} />
+          <Certificates display={styles["d-none"]} />
+          <hr className={`${styles["m-0"]} ${styles["d-none"]}`} />
           <Education />
-          <hr className="m-0" />
+          <hr className={styles["m-0"]} />
           <Skills />
-          <hr className="m-0" />
+          <hr className={styles["m-0"]} />
           <Interests />
-          <hr className="m-0" />
-          <Awards display="d-none" />
-          <hr className="m-0 d-none" />
+          <hr className={styles["m-0"]} />
+          <Awards display={styles["d-none"]} />
+          <hr className={`${styles["m-0"]} ${styles["d-none"]}`} />
           <Contact />
           <Language />
         </div>

@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import { useTranslation } from "react-i18next";
 import PropTypes from "prop-types";
 import useThemeStore from "../store/useThemeStore";
@@ -43,30 +44,28 @@ const Projects = ({ display = "" }) => {
   ];
 
   return (
-    <section className={`${display} resume-section`} id="projects">
-      <div className="resume-section-content">
-        <h2 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-5`}>
+    <section className={`${display} ${styles["resume-section"]}`} id="projects">
+      <div className={styles["resume-section-content"]}>
+        <h2 className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["mb-5"]}`}>
           {t("Projects")}
         </h2>
-        <p className="section-intro">{t("ProjectsIntro")}</p>
-        <div className="row">
+        <p className={styles["section-intro"]}>{t("ProjectsIntro")}</p>
+        <div className={styles.row}>
           {projects.map((project, index) => (
-            <div key={project.title} className="col-lg-4 col-md-6 mb-4">
+            <div key={project.title} className={`${styles["col-lg-4"]} ${styles["col-md-6"]} ${styles["mb-4"]}`}>
               <div
-                className={`card project-card h-100 ${
-                  theme === "dark" ? "project-card-dark" : ""
-                }`}
+                className={`${styles.card} ${styles["project-card"]} ${styles["h-100"]} ${theme === "dark" ? styles["project-card-dark"] : ""}`}
               >
                 {project.visual === "ml" ? (
-                  <div className="project-ml-visual" aria-hidden="true">
-                    <div className="project-ml-node">q</div>
-                    <div className="project-ml-bar project-ml-bar-one"></div>
-                    <div className="project-ml-bar project-ml-bar-two"></div>
-                    <div className="project-ml-bar project-ml-bar-three"></div>
-                    <div className="project-ml-output">{project.metric}</div>
+                  <div className={styles["project-ml-visual"]} aria-hidden="true">
+                    <div className={styles["project-ml-node"]}>q</div>
+                    <div className={`${styles["project-ml-bar"]} ${styles["project-ml-bar-one"]}`}></div>
+                    <div className={`${styles["project-ml-bar"]} ${styles["project-ml-bar-two"]}`}></div>
+                    <div className={`${styles["project-ml-bar"]} ${styles["project-ml-bar-three"]}`}></div>
+                    <div className={styles["project-ml-output"]}>{project.metric}</div>
                   </div>
                 ) : (
-                  <div className="project-image-strip">
+                  <div className={styles["project-image-strip"]}>
                     {project.images.map((image) => (
                       <img
                         src={image}
@@ -77,21 +76,21 @@ const Projects = ({ display = "" }) => {
                     ))}
                   </div>
                 )}
-                <div className="card-body">
-                  <div className="project-card-meta">{project.metric}</div>
-                  <h5 className="card-title">{project.title}</h5>
-                  <p className="card-text">{project.description}</p>
-                  <div className="technologies mb-3">
+                <div className={styles["card-body"]}>
+                  <div className={styles["project-card-meta"]}>{project.metric}</div>
+                  <h5 className={styles["card-title"]}>{project.title}</h5>
+                  <p className={styles["card-text"]}>{project.description}</p>
+                  <div className={"technologies" + " " + styles["mb-3"]}>
                     {project.technologies.map((tech, i) => (
-                      <span key={i} className="badge bg-primary me-2">
+                      <span key={i} className={`${styles.badge} ${styles["bg-primary"]} ${styles["me-2"]}`}>
                         {tech}
                       </span>
                     ))}
                   </div>
-                  <div className="d-flex justify-content-end">
+                  <div className={`${styles["d-flex"]} ${styles["justify-content-end"]}`}>
                     <a
                       href={project.link}
-                      className="btn btn-secondary project-link-button"
+                      className={`${styles.btn} ${styles["btn-secondary"]} ${styles["project-link-button"]}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

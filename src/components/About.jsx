@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import useThemeStore from "../store/useThemeStore";
 import SocialIcons from "./SocialIcons";
 import CodewarsBadge from "./CodewarsBadge";
@@ -31,56 +32,52 @@ const About = () => {
   ];
 
   return (
-    <section className="resume-section hero-section" id="about">
-      <div className="resume-section-content">
-        <div className="hero-layout">
-          <div className="hero-copy">
-            <p className="eyebrow">{t("heroEyebrow")}</p>
-            <div className="grid-container">
-              <span className="d-lg-none">
+    <section className={`${styles["resume-section"]} ${styles["hero-section"]}`} id="about">
+      <div className={styles["resume-section-content"]}>
+        <div className={styles["hero-layout"]}>
+          <div className={styles["hero-copy"]}>
+            <p className={styles.eyebrow}>{t("heroEyebrow")}</p>
+            <div className={styles["grid-container"]}>
+              <span className={styles["d-lg-none"]}>
                 <img
-                  className="img-fluid img-profile rounded-circle mx-auto mb-2"
+                  className={`${styles["img-fluid"]} ${styles["img-profile"]} ${styles["rounded-circle"]} ${styles["mx-auto"]} ${styles["mb-2"]}`}
                   src={personal}
                   alt={t("profilePhotoAlt")}
                 />
               </span>
               <div className="info">
                 <h1
-                  className={`${
-                    theme === "dark" ? "dark-theme-heading" : ""
-                  } mb-0`}
+                  className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["mb-0"]}`}
                 >
                   Mohammad
-                  <span className="text-primary">&nbsp;Kawash</span>
+                  <span className={styles["text-primary"]}>&nbsp;Kawash</span>
                 </h1>
-                <div className="subheading hero-subheading mb-4">
+                <div className={`${styles.subheading} ${styles["hero-subheading"]} ${styles["mb-4"]}`}>
                   {t("profession")}
                 </div>
               </div>
             </div>
-            <ul className="hero-meta" aria-label={t("ProfileSummary")}>
+            <ul className={styles["hero-meta"]} aria-label={t("ProfileSummary")}>
               {heroMeta.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="lead hero-lead mb-4">{t("aboutMe")}</p>
-            <div className="hero-actions mb-4">
-              <a className="btn btn-primary" href="#projects">
+            <p className={`${styles.lead} ${styles["hero-lead"]} ${styles["mb-4"]}`}>{t("aboutMe")}</p>
+            <div className={`${styles["hero-actions"]} ${styles["mb-4"]}`}>
+              <a className={`${styles.btn} ${styles["btn-primary"]}`} href="#projects">
                 {t("heroPrimaryAction")}
               </a>
               <a
-                className="btn btn-outline-primary"
+                className={`${styles.btn} ${styles["btn-outline-primary"]}`}
                 href="mailto:mohammad.kawash@proton.me"
               >
                 {t("heroSecondaryAction")}
               </a>
             </div>
-            <div className="hero-highlights" aria-label={t("heroHighlights")}>
+            <div className={styles["hero-highlights"]} aria-label={t("heroHighlights")}>
               {heroHighlights.map((highlight) => (
                 <div
-                  className={`hero-highlight ${
-                    theme === "dark" ? "hero-highlight-dark" : ""
-                  }`}
+                  className={`${styles["hero-highlight"]} ${theme === "dark" ? styles["hero-highlight-dark"] : ""}`}
                   key={highlight.label}
                 >
                   <strong>{highlight.value}</strong>

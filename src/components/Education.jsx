@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import { useTranslation } from "react-i18next";
 import useThemeStore from "../store/useThemeStore";
 import BachelorsDegree from "./BachelorsDegree";
@@ -9,9 +10,9 @@ const Education = () => {
   const { theme } = useThemeStore();
 
   return (
-    <section className="resume-section" id="education">
-      <div className="resume-section-content">
-        <h2 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-5`}>
+    <section className={styles["resume-section"]} id="education">
+      <div className={styles["resume-section-content"]}>
+        <h2 className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["mb-5"]}`}>
           {t("Education")}
         </h2>
         <MastersDegree />

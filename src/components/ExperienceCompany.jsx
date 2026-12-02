@@ -1,3 +1,4 @@
+import styles from "../styles/Portfolio.module.css";
 import PropTypes from "prop-types";
 import useThemeStore from "../store/useThemeStore";
 import { useTranslation } from "react-i18next";
@@ -10,22 +11,22 @@ const ExperienceCompany = (props) => {
   const projectLink = typeof props.projects === "string" ? props.projects : null;
 
   return (
-    <div className="d-flex flex-column flex-md-row justify-content-between mb-5">
-      <div className="flex-grow-1">
-        <h3 className={`${theme === "dark" ? "dark-theme-heading" : ""} mb-0`}>
+    <div className={`${styles["d-flex"]} ${styles["flex-column"]} ${styles["flex-md-row"]} ${styles["justify-content-between"]} ${styles["mb-5"]}`}>
+      <div className={styles["flex-grow-1"]}>
+        <h3 className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["mb-0"]}`}>
           {props.companyName}
         </h3>
         {props.location && (
-          <h5 className="subheading mb-2 text-primary">{t(props.location)}</h5>
+          <h5 className={`${styles.subheading} ${styles["mb-2"]} ${styles["text-primary"]}`}>{t(props.location)}</h5>
         )}
-        <div className="subheading mb-2 text-primary">{t(props.position)}</div>
-        <div className="flex-shrink-0 mb-2">
-          <span className="text-primary">{t(props.period)}</span>
+        <div className={`${styles.subheading} ${styles["mb-2"]} ${styles["text-primary"]}`}>{t(props.position)}</div>
+        <div className={`${styles["flex-shrink-0"]} ${styles["mb-2"]}`}>
+          <span className={styles["text-primary"]}>{t(props.period)}</span>
         </div>
         <p>{t(props.description)}</p>
         {props.certificateName && (
           <a
-            className="btn btn-secondary mb-3"
+            className={`${styles.btn} ${styles["btn-secondary"]} ${styles["mb-3"]}`}
             href={props.certificateURL}
             target="_blank"
             rel="noopener noreferrer"
@@ -35,7 +36,7 @@ const ExperienceCompany = (props) => {
         )}
         {projectLink && (
           <a
-            className="text-primary projects-link"
+            className={`${styles["text-primary"]} ${styles["projects-link"]}`}
             href={projectLink}
             target="_blank"
             rel="noopener noreferrer"
@@ -44,16 +45,14 @@ const ExperienceCompany = (props) => {
           </a>
         )}
         {projectItems.length > 0 && (
-          <div className="experience-project-grid">
+          <div className={styles["experience-project-grid"]}>
             {projectItems.map((project) => (
               <article
-                className={`experience-project ${
-                  theme === "dark" ? "experience-project-dark" : ""
-                }`}
+                className={`${styles["experience-project"]} ${theme === "dark" ? styles["experience-project-dark"] : ""}`}
                 key={project.NAME}
               >
                 {project.IMAGES?.length > 0 && (
-                  <div className="experience-project-images">
+                  <div className={styles["experience-project-images"]}>
                     {project.IMAGES.map((image) => (
                       <img
                         src={image}
@@ -64,18 +63,16 @@ const ExperienceCompany = (props) => {
                     ))}
                   </div>
                 )}
-                <div className="experience-project-body">
+                <div className={styles["experience-project-body"]}>
                   <h4
-                    className={`${
-                      theme === "dark" ? "dark-theme-heading" : ""
-                    } experience-project-title`}
+                    className={`${theme === "dark" ? styles["dark-theme-heading"] : ""} ${styles["experience-project-title"]}`}
                   >
                     {t(project.NAME)}
                   </h4>
                   <p>{t(project.DESCRIPTION)}</p>
                   {project.URL && (
                     <a
-                      className="text-primary projects-link"
+                      className={`${styles["text-primary"]} ${styles["projects-link"]}`}
                       href={project.URL}
                       target="_blank"
                       rel="noopener noreferrer"

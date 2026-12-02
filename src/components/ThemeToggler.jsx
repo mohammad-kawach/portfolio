@@ -1,4 +1,6 @@
-import "../assets/themeToggler.css";
+import themeStyles from "./ThemeToggler.module.css";
+import styles from "../styles/Portfolio.module.css";
+
 import useThemeStore from "../store/useThemeStore";
 import { useTranslation } from "react-i18next";
 
@@ -14,8 +16,8 @@ const ThemeToggler = () => {
     theme === "dark" ? t("SwitchToLightTheme") : t("SwitchToDarkTheme");
 
   return (
-    <label className="switch mt-3" title={label}>
-      <span className="sun">
+    <label className={`${themeStyles.switch} ${styles["mt-3"]}`} title={label}>
+      <span className={themeStyles.sun}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -27,7 +29,7 @@ const ThemeToggler = () => {
           </g>
         </svg>
       </span>
-      <span className="moon">
+      <span className={themeStyles.moon}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 384 512"
@@ -38,12 +40,12 @@ const ThemeToggler = () => {
       </span>
       <input
         type="checkbox"
-        className="input"
+        className={themeStyles.input}
         checked={theme === "dark"}
         onChange={handleToggle}
         aria-label={label}
       />
-      <span className="slider"></span>
+      <span className={themeStyles.slider}></span>
     </label>
   );
 };
