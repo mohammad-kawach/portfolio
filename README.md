@@ -9,6 +9,7 @@ Mohammad Kawash’s software developer portfolio. The site brings together work 
 - [How the site works](#how-the-site-works)
 - [File and content map](#file-and-content-map)
 - [Edit and translate content](#edit-and-translate-content)
+- [Search and social previews](#search-and-social-previews)
 - [Configure EmailJS](#configure-emailjs)
 - [Dependencies and external services](#dependencies-and-external-services)
 - [Verify changes and deploy](#verify-changes-and-deploy)
@@ -63,11 +64,13 @@ The dev server and production build transpile TypeScript. Run `npm run check` to
 
 | Path | Responsibility |
 | --- | --- |
-| `astro.config.ts` | Astro configuration. Sets static output and uses Astro’s default root URL and `dist/` output directory. |
+| `astro.config.ts` | Astro configuration. Sets the production site URL and static output in `dist/`. |
 | `tsconfig.json` | Extends Astro’s strict TypeScript configuration and includes generated Astro types. |
 | `eslint.config.js` | ESLint flat config for JavaScript, TypeScript, and Astro templates. |
 | `package.json`, `package-lock.json`, `.nvmrc` | Commands, direct dependency ranges, exact resolved dependency tree, and local Node version. |
 | `src/pages/index.astro`, `src/layouts/PortfolioLayout.astro` | Page composition, section order, document metadata, and initialization. |
+| `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts` | Build-time endpoints for crawler instructions and the canonical page list. |
+| `public/social-preview.png` | The 1200 × 630 social sharing image, served at `/social-preview.png`. |
 | `src/components/Navigation.astro`, `Language.astro`, `ThemeToggler.astro` | Sidebar and mobile menu, language selector, and sun/moon theme control. |
 | `src/components/About.astro`, `SocialIcons.astro`, `CodewarsBadge.astro` | Hero, portrait, highlight cards, project and email actions, profile links, and badge. |
 | `src/components/Experience.astro`, `ExperienceCompany.astro` | Employment history and per-employer locations, dates, documents, project links, and screenshot galleries. |
@@ -91,7 +94,15 @@ The dev server and production build transpile TypeScript. Run `npm run check` to
 - **Featured projects** use the typed array in `Projects.astro`. Add the title, description, metric, destination, translated link label, and technology labels. Use `visual: "screenshots"` with imported images and an alt-text key, or `visual: "ml"` for the existing CSS illustration.
 - **New translated markup** uses `<Localized as="p" message="SomeKey" />` for a text-only element. The default tag is `span`, which also works inside mixed text. Use `translatedAttribute("aria-label", "SomeKey")` for translated `alt`, `aria-label`, `placeholder`, and `title` attributes. These bindings let the browser update text without replacing interactive controls. Add the English key first so TypeScript can check references to it.
 - **New selectable languages** need a completed JSON dictionary, a language code in `src/i18n.ts`, a lookup in `translate()`, and a selector entry in `selectableLanguages`. Set the direction in `applyLanguage()` and review mobile and desktop layout in the new language.
-- **Visual changes** start with `--portfolio-*` and `--dark-theme-*` in the portfolio stylesheet. Check the content around the `768px` tablet and `992px` desktop breakpoints. Update the title and social preview metadata in `PortfolioLayout.astro`.
+- **Visual changes** start with `--portfolio-*` and `--dark-theme-*` in the portfolio stylesheet. Check the content around the `768px` tablet and `992px` desktop breakpoints. The featured projects grid uses the available content width, so it displays three cards per row only when each can be at least `18.5rem` wide.
+
+## Search and social previews
+
+The `site` setting in `astro.config.ts` is the production origin for the homepage’s canonical link, Open Graph URL, and sitemap. If the production domain changes, update that setting and rebuild. The static `/robots.txt` points crawlers to `/sitemap.xml`, which lists the homepage. Section anchors and the browser language preference share that URL. [Google canonical URL guide](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Google sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+`PortfolioLayout.astro` supplies the English title and description, the Open Graph and X card tags, and `ProfilePage` JSON-LD with a `Person` entity. The structured profile contains the same public name, job title, portrait, and homepage URL shown by the portfolio. Separate German search and social metadata is deferred until German has its own crawlable URL. Visitors can still switch languages on the homepage. [Open Graph protocol](https://ogp.me/) · [Profile page structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page) · [Localized URLs](https://developers.google.com/search/docs/specialty/international/localized-versions)
+
+Replace `public/social-preview.png` to update the share card. If the image size, type, or content changes, update the corresponding meta tags in the layout. After building, check that `dist/index.html` contains an absolute canonical and image URL, that `dist/robots.txt` points to the generated sitemap, and that the sitemap contains the canonical URL. Open `/social-preview.png` in the local preview to inspect the image. After deployment, check the page URL with a sharing inspector to confirm the published card. [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/)
 
 ## Configure EmailJS
 

@@ -62,100 +62,102 @@ const projects: Project[] = [
       message="Projects"
     />
     <Localized as="p" class={styles["section-intro"]} message="ProjectsIntro" />
-    <div class={styles.row}>
+    <div class={styles["project-grid"]}>
       {projects.map((project) => (
-        <div
-          class:list={[styles["col-lg-4"], styles["col-md-6"], styles["mb-4"]]}
-        >
-          <div
-            class:list={[styles.card, styles["project-card"], styles["h-100"]]}
-          >
-            {project.visual === "ml" ? (
-              <div class={styles["project-ml-visual"]} aria-hidden="true">
-                <div class={styles["project-ml-node"]}>q</div>
-                <div
-                  class:list={[
-                    styles["project-ml-bar"],
-                    styles["project-ml-bar-one"],
-                  ]}
-                ></div>
-                <div
-                  class:list={[
-                    styles["project-ml-bar"],
-                    styles["project-ml-bar-two"],
-                  ]}
-                ></div>
-                <div
-                  class:list={[
-                    styles["project-ml-bar"],
-                    styles["project-ml-bar-three"],
-                  ]}
-                ></div>
-                <Localized
-                  as="div"
-                  class={styles["project-ml-output"]}
-                  message={project.metric}
-                />
-              </div>
-            ) : (
-              <div class={styles["project-image-strip"]}>
-                {project.images.map((image) => (
-                  <img
-                    src={image.src}
-                    {...translatedAttribute("alt", project.alt)}
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            )}
-            <div class={styles["card-body"]}>
+        <article class:list={[styles.card, styles["project-card"]]}>
+          {project.visual === "ml" ? (
+            <div
+              class:list={[
+                styles["project-media"],
+                styles["project-ml-visual"],
+              ]}
+              aria-hidden="true"
+            >
+              <div class={styles["project-ml-node"]}>q</div>
+              <div
+                class:list={[
+                  styles["project-ml-bar"],
+                  styles["project-ml-bar-one"],
+                ]}
+              ></div>
+              <div
+                class:list={[
+                  styles["project-ml-bar"],
+                  styles["project-ml-bar-two"],
+                ]}
+              ></div>
+              <div
+                class:list={[
+                  styles["project-ml-bar"],
+                  styles["project-ml-bar-three"],
+                ]}
+              ></div>
               <Localized
                 as="div"
-                class={styles["project-card-meta"]}
+                class={styles["project-ml-output"]}
                 message={project.metric}
               />
-              <Localized
-                as="h5"
-                class={styles["card-title"]}
-                message={project.title}
-              />
-              <Localized
-                as="p"
-                class={styles["card-text"]}
-                message={project.description}
-              />
-              <div class:list={["technologies", styles["mb-3"]]}>
-                {project.technologies.map((technology) => (
-                  <span
-                    class:list={[
-                      styles.badge,
-                      styles["bg-primary"],
-                      styles["me-2"],
-                    ]}
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-              <div
-                class:list={[styles["d-flex"], styles["justify-content-end"]]}
-              >
-                <Localized
-                  as="a"
-                  href={project.link}
-                  class:list={[
-                    styles.btn,
-                    styles["btn-secondary"],
-                    styles["project-link-button"],
-                  ]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  message={project.linkLabel}
-                />
-              </div>
             </div>
+          ) : (
+            <div
+              class:list={[
+                styles["project-media"],
+                styles["project-image-strip"],
+                project.images.length === 3 && styles["project-image-gallery"],
+              ]}
+            >
+              {project.images.map((image) => (
+                <img
+                  src={image.src}
+                  {...translatedAttribute("alt", project.alt)}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          )}
+          <div class={styles["card-body"]}>
+            <Localized
+              as="div"
+              class={styles["project-card-meta"]}
+              message={project.metric}
+            />
+            <Localized
+              as="h3"
+              class={styles["card-title"]}
+              message={project.title}
+            />
+            <Localized
+              as="p"
+              class={styles["card-text"]}
+              message={project.description}
+            />
+            <div class={styles["mb-3"]}>
+              {project.technologies.map((technology) => (
+                <span
+                  class:list={[
+                    styles.badge,
+                    styles["bg-primary"],
+                    styles["me-2"],
+                  ]}
+                >
+                  {technology}
+                </span>
+              ))}
+            </div>
+            <Localized
+              as="a"
+              href={project.link}
+              class:list={[
+                styles.btn,
+                styles["btn-secondary"],
+                styles["project-link-button"],
+              ]}
+              target="_blank"
+              rel="noopener noreferrer"
+              message={project.linkLabel}
+            />
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </div>

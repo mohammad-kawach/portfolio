@@ -1196,6 +1196,7 @@ p.lead {
   color: #fff;
   border-radius: 100%;
   font-size: 1.5rem;
+  text-decoration: none;
 }
 .social-icons .social-icon:last-child {
   margin-right: 0;
@@ -1852,8 +1853,10 @@ section.resume-section .resume-section-content {
   margin-bottom: 0.5rem;
 }
 
-.project-card {
-  height: 100%;
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1.5rem;
 }
 
 .project-card .card-body {
@@ -1862,12 +1865,15 @@ section.resume-section .resume-section-content {
 }
 
 .project-card .card-title {
+  color: var(--portfolio-ink);
   font-size: 1.35rem;
 }
 
 .project-card .card-text {
   flex: 1;
   color: var(--portfolio-muted);
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 :global(html[data-theme="dark"]) .project-card .card-text {
@@ -1890,20 +1896,33 @@ section.resume-section .resume-section-content {
   color: #5eead4;
 }
 
+.project-media {
+  flex: none;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
 .project-image-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   gap: 0.35rem;
-  min-height: 180px;
   padding: 0.5rem;
   background: var(--portfolio-surface-soft);
+}
+
+.project-image-gallery {
+  grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.project-image-gallery img:first-child {
+  grid-row: 1 / -1;
 }
 
 .project-image-strip img {
   width: 100%;
   height: 100%;
-  min-height: 168px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 6px;
 }
 
@@ -1912,18 +1931,18 @@ section.resume-section .resume-section-content {
 }
 
 .project-ml-visual {
-  min-height: 160px;
-  padding: 1.25rem;
+  padding: 1rem;
   display: grid;
-  grid-template-columns: 52px 1fr 86px;
+  grid-template: repeat(3, minmax(0, 1fr)) / 2.75rem minmax(0, 1fr) 5.25rem;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   background: #263238;
   color: #fff;
 }
 
 .project-ml-node,
 .project-ml-output {
+  grid-row: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1934,7 +1953,12 @@ section.resume-section .resume-section-content {
   font-weight: 700;
 }
 
+.project-ml-node {
+  grid-column: 1;
+}
+
 .project-ml-output {
+  grid-column: 3;
   font-size: 0.85rem;
   text-align: center;
 }
@@ -2079,14 +2103,6 @@ section.resume-section .resume-section-content {
 
   .section-intro {
     font-size: 1rem;
-  }
-
-  .project-image-strip {
-    min-height: 160px;
-  }
-
-  .project-image-strip img {
-    min-height: 148px;
   }
 
   .language-selection {

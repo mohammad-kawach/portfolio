@@ -1,7 +1,28 @@
 ---
 import favicon from "../assets/img/favicon.ico?url";
+import portrait from "../assets/img/profile-pic.png";
 import { defaultLanguage } from "../i18n";
 import "../styles/Portfolio.module.css";
+
+const canonical = new URL("/", Astro.site);
+const socialImage = new URL("/social-preview.png", canonical);
+const title = "Mohammad Kawash Portfolio";
+const description =
+  "Portfolio of Mohammad Kawash, a full-stack software developer building maintainable web and business software.";
+const socialImageAlt = "Mohammad Kawash, full-stack software developer";
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical.href,
+  mainEntity: {
+    "@type": "Person",
+    name: "Mohammad Kawash",
+    jobTitle: "Full-Stack Software Developer",
+    url: canonical.href,
+    image: new URL(portrait.src, canonical).href,
+  },
+};
 ---
 
 <!doctype html>
@@ -10,18 +31,29 @@ import "../styles/Portfolio.module.css";
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href={favicon} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Mohammad Kawash, a full-stack software developer building maintainable web and business software."
-    />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#a94f2e" />
-    <meta property="og:title" content="Mohammad Kawash Portfolio" />
-    <meta
-      property="og:description"
-      content="Full-stack software developer focused on product quality, business software, and applied AI."
-    />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <title>Mohammad Kawash Portfolio</title>
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.href} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <title>{title}</title>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(profileSchema)}
+    />
     <script is:inline>
       try {
         if (localStorage.getItem("theme") === "dark") {
