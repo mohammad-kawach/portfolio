@@ -1278,6 +1278,7 @@ section.resume-section .resume-section-content {
   --dark-theme-surface-color: #20252a;
   --dark-theme-font-color: #d9dedb;
   --dark-theme-muted-color: #aab5b0;
+  --dark-theme-accent-color: #5eead4;
   --dark-theme-input-background-color: #22272e;
   --dark-theme-input-border-color: #56636b;
   --dark-theme-input-font-color: #f4f6f5;
@@ -1543,6 +1544,36 @@ section.resume-section .resume-section-content {
 
 :global(html[data-theme="dark"]) .hero-lead {
   color: var(--dark-theme-font-color);
+}
+
+.hero-quote {
+  max-inline-size: 68ch;
+  margin: 0 0 1.5rem;
+  color: var(--portfolio-accent);
+}
+
+.hero-quote blockquote,
+.hero-quote p {
+  margin: 0;
+}
+
+.hero-quote blockquote {
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.hero-quote figcaption {
+  margin-block-start: 0.35rem;
+  color: var(--portfolio-muted);
+  font-size: 0.92rem;
+}
+
+:global(html[data-theme="dark"]) .hero-quote {
+  color: var(--dark-theme-accent-color);
+}
+
+:global(html[data-theme="dark"]) .hero-quote figcaption {
+  color: var(--dark-theme-muted-color);
 }
 
 .hero-actions {
@@ -1842,7 +1873,7 @@ section.resume-section .resume-section-content {
 }
 
 :global(html[data-theme="dark"]) .project-card .project-card-meta {
-  color: #5eead4;
+  color: var(--dark-theme-accent-color);
 }
 
 .project-card .case-study-headline {

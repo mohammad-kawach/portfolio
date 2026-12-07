@@ -57,6 +57,14 @@ const heroMeta = ["BasedInText", "CurrentRoleText"] as const;
           class={`${styles.lead} ${styles["hero-lead"]} ${styles["mb-4"]}`}
           message="aboutMe"
         />
+        <figure class={styles["hero-quote"]}>
+          <blockquote>
+            <Localized as="p" message="heroQuote" />
+          </blockquote>
+          <figcaption>
+            — <Localized as="i" message="heroQuoteAuthor" />
+          </figcaption>
+        </figure>
         <div class={`${styles["hero-actions"]} ${styles["mb-4"]}`}>
           <Localized
             as="a"
