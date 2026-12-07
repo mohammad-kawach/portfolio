@@ -5,21 +5,23 @@ import { socialIcons } from "../utils/constants";
 import Icon from "./Icon.astro";
 ---
 
-<div class={styles["social-icons"]}>
+<ul
+  class={styles["social-icons"]}
+  role="list"
+  {...translatedAttribute("aria-label", "ProfileLinks")}
+>
   {socialIcons.map((socialIcon) => (
-    <a
-      class={styles["social-icon"]}
-      href={socialIcon.href}
-      rel="noreferrer"
-      target="_blank"
-      {...(typeof socialIcon.label === "string"
-        ? { "aria-label": socialIcon.label, title: socialIcon.label }
-        : {
-            ...translatedAttribute("aria-label", socialIcon.label.label),
-            ...translatedAttribute("title", socialIcon.label.label),
-          })}
-    >
-      <Icon icon={socialIcon.icon} />
-    </a>
+    <li>
+      <a
+        class={styles["social-icon"]}
+        href={socialIcon.href}
+        rel="noreferrer"
+        target="_blank"
+        aria-label={socialIcon.label}
+        title={socialIcon.label}
+      >
+        <Icon icon={socialIcon.icon} />
+      </a>
+    </li>
   ))}
-</div>
+</ul>

@@ -1,169 +1,53 @@
 ---
 import styles from "../styles/Portfolio.module.css";
+import { productCaseStudies } from "../utils/projects";
 import Localized from "./Localized.astro";
 import ProjectScreenshot from "./ProjectScreenshot.astro";
-import { type ContentLabel, type TranslationKey } from "../i18n";
-import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
-import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
-import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
-import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
 
-type Project = {
-  title: TranslationKey;
-  description: TranslationKey;
-  technologies: ContentLabel[];
-  metric: TranslationKey;
-  link: string;
-  linkLabel: TranslationKey;
-} & (
-  | { visual: "ml" }
-  | { visual: "screenshots"; images: ImageMetadata[]; alt: TranslationKey }
-);
-
-const projects: Project[] = [
-  {
-    title: "powerIndexLearning.title",
-    description: "powerIndexLearning.description",
-    technologies: [
-      "Python",
-      "NumPy",
-      "Pandas",
-      "Matplotlib",
-      { label: "ProjectTagML" },
-    ],
-    metric: "powerIndexLearning.metric",
-    visual: "ml",
-    link: "https://github.com/mohammad-kawach/power-index-learning",
-    linkLabel: "ViewCode",
-  },
-  {
-    title: "projectMonkeyOffice.title",
-    description: "projectMonkeyOffice.description",
-    technologies: [
-      { label: "ProjectTagAccounting" },
-      { label: "ProjectTagEInvoice" },
-      "DATEV",
-      { label: "ProjectTagProductUX" },
-    ],
-    metric: "projectMonkeyOffice.metric",
-    visual: "screenshots",
-    images: [monkeyOfficeSales, monkeyOfficeDashboard, monkeyOfficeProjects],
-    link: "https://www.monkey-office.de/products/monkeyoffice/index.php",
-    linkLabel: "ViewProject",
-    alt: "PROSALDO_MONKEY_OFFICE_IMAGE_ALT",
-  },
-  {
-    title: "projectMonkeyReisekosten.title",
-    description: "projectMonkeyReisekosten.description",
-    technologies: [
-      { label: "ProjectTagTravelExpenses" },
-      { label: "ProjectTagMileage" },
-      { label: "ProjectTagReports" },
-      { label: "ProjectTagExports" },
-    ],
-    metric: "projectMonkeyReisekosten.metric",
-    visual: "screenshots",
-    images: [monkeyReisekosten],
-    link: "https://www.monkey-office.de/products/monkeyreisekosten/index.php",
-    linkLabel: "ViewProject",
-    alt: "PROSALDO_MONKEY_REISEKOSTEN_IMAGE_ALT",
-  },
-];
+const researchTools = ["Python", "NumPy", "Pandas", "Matplotlib"];
 ---
 
 <section class={styles["resume-section"]} id="projects">
   <div class={styles["resume-section-content"]}>
     <Localized
       as="h2"
-      class:list={[styles["theme-heading"], styles["mb-5"]]}
+      class:list={[styles["theme-heading"], styles["mb-3"]]}
       message="Projects"
     />
     <Localized as="p" class={styles["section-intro"]} message="ProjectsIntro" />
     <div class={styles["project-grid"]}>
-      {projects.map((project) => (
-        <article class:list={[styles.card, styles["project-card"]]}>
-          {project.visual === "ml" ? (
-            <div
-              class:list={[
-                styles["project-media"],
-                styles["project-ml-visual"],
-              ]}
-              aria-hidden="true"
-            >
-              <div class={styles["project-ml-node"]}>q</div>
-              <div
-                class:list={[
-                  styles["project-ml-bar"],
-                  styles["project-ml-bar-one"],
-                ]}
-              ></div>
-              <div
-                class:list={[
-                  styles["project-ml-bar"],
-                  styles["project-ml-bar-two"],
-                ]}
-              ></div>
-              <div
-                class:list={[
-                  styles["project-ml-bar"],
-                  styles["project-ml-bar-three"],
-                ]}
-              ></div>
-              <Localized
-                as="div"
-                class={styles["project-ml-output"]}
-                message={project.metric}
-              />
-            </div>
-          ) : (
-            <div
-              class:list={[
-                styles["project-media"],
-                styles["project-image-strip"],
-                project.images.length === 3 && styles["project-image-gallery"],
-              ]}
-            >
-              {project.images.map((image) => (
-                <ProjectScreenshot image={image} description={project.alt} />
-              ))}
-            </div>
-          )}
+      {productCaseStudies.map((study) => (
+        <article
+          id={study.id}
+          class:list={[styles.card, styles["project-card"]]}
+          aria-labelledby={`${study.id}-product ${study.id}-title`}
+        >
           <div class={styles["card-body"]}>
-            <Localized
-              as="div"
-              class={styles["project-card-meta"]}
-              message={project.metric}
-            />
+            <p id={`${study.id}-product`} class={styles["project-card-meta"]}>
+              <bdi><Localized message={study.title} /></bdi>
+            </p>
             <Localized
               as="h3"
-              class={styles["card-title"]}
-              message={project.title}
+              id={`${study.id}-title`}
+              class:list={[styles["card-title"], styles["case-study-headline"]]}
+              message={study.headline}
             />
             <Localized
               as="p"
               class={styles["card-text"]}
-              message={project.description}
+              message={study.description}
             />
-            <div class={styles["mb-3"]}>
-              {project.technologies.map((technology) => (
-                <span
-                  class:list={[
-                    styles.badge,
-                    styles["bg-primary"],
-                    styles["me-2"],
-                  ]}
-                >
-                  {typeof technology === "string" ? (
-                    <bdi>{technology}</bdi>
-                  ) : (
-                    <Localized message={technology.label} />
-                  )}
-                </span>
+            <ul class={styles["contribution-list"]} role="list">
+              {study.contributions.map(({ label, detail }) => (
+                <li>
+                  <Localized as="strong" message={label} />
+                  <Localized message={detail} />
+                </li>
               ))}
-            </div>
+            </ul>
             <Localized
               as="a"
-              href={project.link}
+              href={study.productUrl}
               class:list={[
                 styles.btn,
                 styles["btn-secondary"],
@@ -171,11 +55,70 @@ const projects: Project[] = [
               ]}
               target="_blank"
               rel="noopener noreferrer"
-              message={project.linkLabel}
+              message={study.productLinkLabel}
             />
           </div>
+          <figure class={styles["project-figure"]}>
+            <div
+              class:list={[
+                styles["project-image-strip"],
+                study.screenshots.length > 1 && styles["project-image-gallery"],
+              ]}
+            >
+              {study.screenshots.map(({ image, alt }) => (
+                <ProjectScreenshot image={image} description={alt} />
+              ))}
+            </div>
+            <Localized
+              as="figcaption"
+              class={styles["project-caption"]}
+              message="ProjectScreenshotCaption"
+            />
+          </figure>
         </article>
       ))}
     </div>
+
+    <article
+      id="power-index-learning"
+      class:list={[styles.card, styles["project-card"], styles["research-project"]]}
+      aria-labelledby="power-index-learning-title"
+    >
+      <div class={styles["card-body"]}>
+        <Localized
+          as="p"
+          class={styles["project-card-meta"]}
+          message="IndependentResearch"
+        />
+        <Localized
+          as="h3"
+          id="power-index-learning-title"
+          class={styles["card-title"]}
+          message="powerIndexLearning.title"
+        />
+        <Localized
+          as="p"
+          class={styles["card-text"]}
+          message="powerIndexLearning.description"
+        />
+        <div class={styles["research-details"]}>
+          <div class={styles["research-tags"]}>
+            {researchTools.map((tool) => (
+              <span class:list={[styles.badge, styles["bg-primary"]]}>
+                <bdi>{tool}</bdi>
+              </span>
+            ))}
+          </div>
+          <Localized
+            as="a"
+            href="https://github.com/mohammad-kawach/power-index-learning"
+            class:list={[styles.btn, styles["btn-secondary"]]}
+            target="_blank"
+            rel="noopener noreferrer"
+            message="ViewCode"
+          />
+        </div>
+      </div>
+    </article>
   </div>
 </section>

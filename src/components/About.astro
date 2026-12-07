@@ -1,28 +1,23 @@
 ---
 import styles from "../styles/Portfolio.module.css";
 import Localized from "./Localized.astro";
-import CodewarsBadge from "./CodewarsBadge.astro";
 import SocialIcons from "./SocialIcons.astro";
 import Portrait from "./Portrait.astro";
 import { translatedAttribute, type TranslationKey } from "../i18n";
+import { resumeUrl } from "../utils/constants";
 
 const heroHighlights = [
   {
     value: "heroHighlightExperienceValue",
     label: "heroHighlightExperienceLabel",
   },
-  { value: "heroHighlightProductsValue", label: "heroHighlightProductsLabel" },
   { value: "heroHighlightStudiesValue", label: "heroHighlightStudiesLabel" },
 ] as const satisfies readonly {
   value: TranslationKey;
   label: TranslationKey;
 }[];
 
-const heroMeta = [
-  "CurrentRoleText",
-  "BasedInText",
-  "CurrentFocusText",
-] as const;
+const heroMeta = ["BasedInText", "CurrentRoleText"] as const;
 ---
 
 <section
@@ -32,7 +27,6 @@ const heroMeta = [
   <div class={styles["resume-section-content"]}>
     <div class={styles["hero-layout"]}>
       <div class={styles["hero-copy"]}>
-        <Localized as="p" class={styles.eyebrow} message="heroEyebrow" />
         <div class={styles["grid-container"]}>
           <span class={styles["d-lg-none"]}>
             <Portrait />
@@ -44,7 +38,7 @@ const heroMeta = [
               </bdi>
             </h1>
             <Localized
-              as="div"
+              as="p"
               class={`${styles.subheading} ${styles["hero-subheading"]} ${styles["mb-4"]}`}
               message="profession"
             />
@@ -72,23 +66,25 @@ const heroMeta = [
           />
           <Localized
             as="a"
-            class={`${styles.btn} ${styles["btn-outline-primary"]}`}
-            href="mailto:mohammad.kawash@proton.me"
-            message="heroSecondaryAction"
+            class={`${styles.btn} ${styles["btn-outline-primary"]} ${styles["hero-cv"]}`}
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            message="ViewResume"
           />
         </div>
-        <div
+        <ul
           class={styles["hero-highlights"]}
+          role="list"
           {...translatedAttribute("aria-label", "heroHighlights")}
         >
           {heroHighlights.map((highlight) => (
-            <div class={`${styles["hero-highlight"]}`}>
+            <li class={styles["hero-highlight"]}>
               <Localized as="strong" message={highlight.value} />
               <Localized message={highlight.label} />
-            </div>
+            </li>
           ))}
-        </div>
-        <CodewarsBadge />
+        </ul>
         <SocialIcons />
       </div>
     </div>

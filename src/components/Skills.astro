@@ -1,27 +1,21 @@
 ---
 import styles from "../styles/Portfolio.module.css";
-import { SKILLS, WORKFLOW } from "../utils/constants";
+import { skillGroups } from "../utils/constants";
 import Localized from "./Localized.astro";
 import MySkills from "./MySkills.astro";
-import Tools from "./Tools.astro";
-
-const skillGroups = ["MajorSkills", "MinorSkills"] as const;
 ---
 
 <section class={styles["resume-section"]} id="skills">
   <div class={styles["resume-section-content"]}>
     <Localized
       as="h2"
-      class:list={[styles["theme-heading"], styles["mb-5"]]}
+      class:list={[styles["theme-heading"], styles["mb-3"]]}
       message="Skills"
     />
-    {skillGroups.map((heading) => (
-      <MySkills heading={heading} skills={SKILLS[heading]} />
-    ))}
-    <Tools />
-    <MySkills
-      heading="Workflow"
-      skills={WORKFLOW.map((label) => ({ label }))}
-    />
+    <div class={styles["skill-groups"]}>
+      {skillGroups.map(({ heading, skills }) => (
+        <MySkills heading={heading} skills={skills} />
+      ))}
+    </div>
   </div>
 </section>

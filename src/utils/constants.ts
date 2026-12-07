@@ -4,23 +4,14 @@ import {
   faTelegram,
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
-import {
-  faCode,
-  faFileLines,
-  type IconDefinition,
-} from "@fortawesome/free-solid-svg-icons";
+import { faCode, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import type { ContentLabel, TranslationKey } from "../i18n";
-import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
-import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
-import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
-import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
+import { productCaseStudies } from "./projects";
+
+export const resumeUrl =
+  "https://drive.google.com/file/d/1Y8QL9BeriG5UOwhpvviAQ7f9-48KTod-/view?usp=sharing";
 
 export const socialIcons = [
-  {
-    href: "https://drive.google.com/file/d/1Y8QL9BeriG5UOwhpvviAQ7f9-48KTod-/view?usp=sharing",
-    icon: faFileLines,
-    label: { label: "Resume" },
-  },
   {
     href: "https://www.linkedin.com/in/mohammad-kawach/",
     icon: faLinkedinIn,
@@ -46,16 +37,7 @@ export const socialIcons = [
     icon: faCode,
     label: "Codewars",
   },
-] satisfies { href: string; icon: IconDefinition; label: ContentLabel }[];
-
-type ExperienceProject = {
-  NAME: TranslationKey;
-  DESCRIPTION: TranslationKey;
-  URL?: string;
-} & (
-  | { IMAGES: ImageMetadata[]; ALT: TranslationKey }
-  | { IMAGES?: never; ALT?: never }
-);
+] satisfies { href: string; icon: IconDefinition; label: string }[];
 
 export interface ExperienceEntry {
   COMPANY_NAME: string;
@@ -65,7 +47,8 @@ export interface ExperienceEntry {
   LOCATION?: TranslationKey;
   CERTIFICATE_NAME?: TranslationKey | null;
   CERTIFICATE_URL?: string | null;
-  PROJECTS?: string | ExperienceProject[];
+  PROJECTS?: string;
+  CASE_STUDIES?: readonly { id: string; title: TranslationKey }[];
 }
 
 export const WORK_EXPERIENCE: Record<string, ExperienceEntry> = {
@@ -75,30 +58,7 @@ export const WORK_EXPERIENCE: Record<string, ExperienceEntry> = {
     POSITION: "PROSALDO_GMBH_POSITION",
     DESCRIPTION: "PROSALDO_GMBH_DESCRIPTION",
     PERIOD: "PROSALDO_GMBH_PERIOD",
-    PROJECTS: [
-      {
-        NAME: "PROSALDO_MONKEY_OFFICE_PROJECT_NAME",
-        DESCRIPTION: "PROSALDO_MONKEY_OFFICE_PROJECT_DESCRIPTION",
-        URL: "https://www.monkey-office.de/products/monkeyoffice/index.php",
-        IMAGES: [
-          monkeyOfficeSales,
-          monkeyOfficeDashboard,
-          monkeyOfficeProjects,
-        ],
-        ALT: "PROSALDO_MONKEY_OFFICE_IMAGE_ALT",
-      },
-      {
-        NAME: "PROSALDO_MONKEY_REISEKOSTEN_PROJECT_NAME",
-        DESCRIPTION: "PROSALDO_MONKEY_REISEKOSTEN_PROJECT_DESCRIPTION",
-        URL: "https://www.monkey-office.de/products/monkeyreisekosten/index.php",
-        IMAGES: [monkeyReisekosten],
-        ALT: "PROSALDO_MONKEY_REISEKOSTEN_IMAGE_ALT",
-      },
-      {
-        NAME: "PROSALDO_INTERNAL_PROJECTS_NAME",
-        DESCRIPTION: "PROSALDO_INTERNAL_PROJECTS_DESCRIPTION",
-      },
-    ],
+    CASE_STUDIES: productCaseStudies,
   },
   AUDIOTAKES_GMBH: {
     COMPANY_NAME: "Audiotakes GmbH",
@@ -135,40 +95,40 @@ export const WORK_EXPERIENCE: Record<string, ExperienceEntry> = {
   },
 };
 
-export const SKILLS = {
-  MajorSkills: [
-    { label: "SkillAgile" },
-    { label: "SkillProblemSolving" },
-    { label: "SkillAlgorithms" },
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "JQuery",
-    "TypeScript",
-    "Bootstrap",
-    "Tailwind CSS",
-    "SASS",
-    "React JS",
-    "Next JS",
-    "Redux",
-    "Zustand",
-    "Material UI",
-    "Shadcn UI",
-    "Python",
-  ],
-  MinorSkills: [
-    { label: "SkillDesignPatterns" },
-    "WordPress",
-    "PHP",
-    "MySQL",
-    "Java",
-    "C++",
-  ],
-} satisfies Partial<Record<TranslationKey, ContentLabel[]>>;
-
-export const WORKFLOW = [
-  "Mobile-First",
-  "CrossBrowser",
-  "CrossFunctional",
-  "AgileScrum",
-] as const satisfies readonly TranslationKey[];
+export const skillGroups = [
+  {
+    heading: "SkillLanguages",
+    skills: ["C#", "TypeScript", "Python", "JavaScript", "PHP", "Java", "C++"],
+  },
+  {
+    heading: "SkillDatabases",
+    skills: ["PostgreSQL", "MongoDB", "MySQL"],
+  },
+  {
+    heading: "SkillApplicationDevelopment",
+    skills: [
+      "React", "Next.js", "Laravel", "Livewire", "Astro", "Node.js",
+      "WordPress", "Redux", "Zustand", "jQuery",
+    ],
+  },
+  {
+    heading: "SkillDataAndML",
+    skills: ["NumPy", "Pandas", "Matplotlib", { label: "SkillModelEvaluation" }],
+  },
+  {
+    heading: "SkillInterfaceDevelopment",
+    skills: ["HTML", "CSS", "Sass", "Less", "Bootstrap", "Tailwind CSS", "Material UI", "shadcn/ui"],
+  },
+  {
+    heading: "SkillEngineeringPractices",
+    skills: [
+      "Git",
+      { label: "SkillAlgorithms" },
+      { label: "SkillDesignPatterns" },
+      { label: "Mobile-First" },
+      { label: "CrossBrowser" },
+      { label: "CrossFunctional" },
+      { label: "AgileScrum" },
+    ],
+  },
+] satisfies { heading: TranslationKey; skills: ContentLabel[] }[];

@@ -1,8 +1,6 @@
 ---
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import styles from "../styles/Portfolio.module.css";
 import type { ContentLabel, TranslationKey } from "../i18n";
-import Icon from "./Icon.astro";
 import Localized from "./Localized.astro";
 
 interface Props {
@@ -13,16 +11,15 @@ interface Props {
 const { heading, skills } = Astro.props;
 ---
 
-<div class={styles["mb-3"]}>
+<div class={styles["skill-group"]}>
   <Localized
-    as="div"
-    class:list={[styles.subheading, styles["mb-3"]]}
+    as="h3"
+    class={styles["skill-heading"]}
     message={heading}
   />
-  <ul class:list={[styles["mb-0"], styles["skills-grid"]]} role="list">
+  <ul class={styles["skill-list"]} role="list">
     {skills.map((skill) => (
       <li>
-        <Icon icon={faCheck} />
         {typeof skill === "string" ? (
           <bdi>{skill}</bdi>
         ) : (

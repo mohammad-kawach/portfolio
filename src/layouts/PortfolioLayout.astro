@@ -5,7 +5,7 @@ import subheadingFont from "@fontsource/saira-extra-condensed/files/saira-extra-
 import headingFont from "@fontsource/saira-extra-condensed/files/saira-extra-condensed-latin-700-normal.woff2?url";
 import favicon from "../assets/img/favicon.ico?url";
 import portrait from "../assets/img/profile-pic.png";
-import { defaultLanguage } from "../i18n";
+import { defaultLanguage, translate } from "../i18n";
 import "../styles/fonts.css";
 import "../styles/Portfolio.module.css";
 
@@ -17,10 +17,11 @@ const profileImage = await getImage({
   format: "webp",
   quality: 84,
 });
-const title = "Mohammad Kawash Portfolio";
+const profession = translate("profession");
+const title = `Mohammad Kawash | ${profession}`;
 const description =
-  "Portfolio of Mohammad Kawash, a full-stack software developer building maintainable web and business software.";
-const socialImageAlt = "Mohammad Kawash, full-stack software developer";
+  "Portfolio of Mohammad Kawash, a software engineer in Cottbus. Explore business software, application development, databases, and machine learning.";
+const socialImageAlt = `Mohammad Kawash, ${profession}`;
 
 const profileSchema = {
   "@context": "https://schema.org",
@@ -29,7 +30,7 @@ const profileSchema = {
   mainEntity: {
     "@type": "Person",
     name: "Mohammad Kawash",
-    jobTitle: "Full-Stack Software Developer",
+    jobTitle: profession,
     url: canonical.href,
     image: new URL(profileImage.src, canonical).href,
   },

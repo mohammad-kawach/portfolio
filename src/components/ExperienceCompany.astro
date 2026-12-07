@@ -1,7 +1,6 @@
 ---
 import styles from "../styles/Portfolio.module.css";
 import Localized from "./Localized.astro";
-import ProjectScreenshot from "./ProjectScreenshot.astro";
 import type { ExperienceEntry } from "../utils/constants";
 
 interface Props {
@@ -9,11 +8,6 @@ interface Props {
 }
 
 const { experience } = Astro.props;
-const projectItems = Array.isArray(experience.PROJECTS)
-  ? experience.PROJECTS
-  : [];
-const projectLink =
-  typeof experience.PROJECTS === "string" ? experience.PROJECTS : undefined;
 ---
 
 <div
@@ -53,48 +47,29 @@ const projectLink =
         message={experience.CERTIFICATE_NAME}
       />
     )}
-    {projectLink && (
+    {experience.PROJECTS && (
       <Localized
         as="a"
         class={`${styles["text-primary"]} ${styles["projects-link"]}`}
-        href={projectLink}
+        href={experience.PROJECTS}
         target="_blank"
         rel="noopener noreferrer"
         message="Projects"
       />
     )}
-    {projectItems.length > 0 && (
-      <div class={styles["experience-project-grid"]}>
-        {projectItems.map((project) => (
-          <article class={`${styles["experience-project"]}`}>
-            {project.IMAGES && project.IMAGES.length > 0 && (
-              <div class={styles["experience-project-images"]}>
-                {project.IMAGES.map((image) => (
-                  <ProjectScreenshot image={image} description={project.ALT} />
-                ))}
-              </div>
-            )}
-            <div class={styles["experience-project-body"]}>
-              <h4
-                class={`${styles["theme-heading"]} ${styles["experience-project-title"]}`}
-              >
-                <Localized message={project.NAME} />
-              </h4>
-              <Localized as="p" message={project.DESCRIPTION} />
-              {project.URL && (
-                <Localized
-                  as="a"
-                  class={`${styles["text-primary"]} ${styles["projects-link"]}`}
-                  href={project.URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  message="ViewProject"
-                />
-              )}
-            </div>
-          </article>
+    {experience.CASE_STUDIES && (
+      <ul class={styles["case-study-links"]}>
+        {experience.CASE_STUDIES.map((study) => (
+          <li>
+            <Localized
+              as="a"
+              href={`#${study.id}`}
+              message={study.title}
+              class={styles["text-primary"]}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     )}
   </div>
 </div>
