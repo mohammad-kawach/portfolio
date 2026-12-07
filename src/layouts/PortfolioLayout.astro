@@ -55,13 +55,20 @@ const profileSchema = {
       set:html={JSON.stringify(profileSchema)}
     />
     <script is:inline>
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+      let theme = systemTheme.matches ? "dark" : "light";
       try {
-        if (localStorage.getItem("theme") === "dark") {
-          document.documentElement.dataset.theme = "dark";
+        const savedTheme = localStorage.getItem("theme");
+        if (
+          localStorage.getItem("themeMode") !== "auto" &&
+          (savedTheme === "light" || savedTheme === "dark")
+        ) {
+          theme = savedTheme;
         }
       } catch {
-        // The default light theme also works when storage is disabled.
+        // The system theme still applies when storage is disabled.
       }
+      document.documentElement.dataset.theme = theme;
     </script>
     <link
       rel="stylesheet"
@@ -70,6 +77,10 @@ const profileSchema = {
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap"
     />
     <link
       rel="stylesheet"

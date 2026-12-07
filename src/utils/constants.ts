@@ -1,4 +1,4 @@
-import type { TranslationKey } from "../i18n";
+import type { ContentLabel, TranslationKey } from "../i18n";
 import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
 import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
 import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
@@ -8,7 +8,7 @@ export const socialIcons = [
   {
     href: "https://drive.google.com/file/d/1Y8QL9BeriG5UOwhpvviAQ7f9-48KTod-/view?usp=sharing",
     iconClass: "fas fa-file-alt",
-    label: "CV",
+    label: { label: "Resume" },
   },
   {
     href: "https://www.linkedin.com/in/mohammad-kawach/",
@@ -35,7 +35,7 @@ export const socialIcons = [
     iconClass: "fas fa-code",
     label: "Codewars",
   },
-];
+] satisfies { href: string; iconClass: string; label: ContentLabel }[];
 
 type ExperienceProject = {
   NAME: TranslationKey;
@@ -126,9 +126,9 @@ export const WORK_EXPERIENCE: Record<string, ExperienceEntry> = {
 
 export const SKILLS = {
   MajorSkills: [
-    "Agile",
-    "Problem Solving",
-    "Data Structure & Algorithms",
+    { label: "SkillAgile" },
+    { label: "SkillProblemSolving" },
+    { label: "SkillAlgorithms" },
     "HTML",
     "CSS",
     "JavaScript",
@@ -145,8 +145,15 @@ export const SKILLS = {
     "Shadcn UI",
     "Python",
   ],
-  MinorSkills: ["Design Patterns", "WordPress", "PHP", "MySQL", "Java", "C++"],
-} satisfies Partial<Record<TranslationKey, string[]>>;
+  MinorSkills: [
+    { label: "SkillDesignPatterns" },
+    "WordPress",
+    "PHP",
+    "MySQL",
+    "Java",
+    "C++",
+  ],
+} satisfies Partial<Record<TranslationKey, ContentLabel[]>>;
 
 export const WORKFLOW = [
   "Mobile-First",

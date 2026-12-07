@@ -1,4 +1,6 @@
 import {
+  defaultLanguage,
+  getDirection,
   getLanguage,
   isTranslationKey,
   translate,
@@ -7,7 +9,10 @@ import {
   type TranslationKey,
 } from "../i18n";
 
-function readPreference(key: "language" | "theme"): string | null {
+type PreferenceKey = "language" | "theme" | "themeMode";
+type Theme = "light" | "dark";
+
+function readPreference(key: PreferenceKey): string | null {
   try {
     return localStorage.getItem(key);
   } catch {
@@ -15,7 +20,7 @@ function readPreference(key: "language" | "theme"): string | null {
   }
 }
 
-function savePreference(key: "language" | "theme", value: string) {
+function savePreference(key: PreferenceKey, value: string) {
   try {
     localStorage.setItem(key, value);
   } catch {
@@ -33,7 +38,7 @@ export function setMessage(element: HTMLElement, key: TranslationKey) {
 
 function applyLanguage(language: Language) {
   document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = getDirection(language);
 
   for (const element of document.querySelectorAll<HTMLElement>("[data-i18n]")) {
     const key = element.dataset.i18n ?? "";
@@ -67,6 +72,12 @@ function applyLanguage(language: Language) {
 }
 
 export function initPreferences() {
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const savedTheme = readPreference("theme");
+  let followsSystem =
+    readPreference("themeMode") === "auto" ||
+    (savedTheme !== "dark" && savedTheme !== "light");
+
   const toggle = document.querySelector<HTMLInputElement>(
     "[data-theme-toggle]",
   );
@@ -78,8 +89,9 @@ export function initPreferences() {
   const languageOptions =
     document.querySelectorAll<HTMLButtonElement>("[data-language]");
 
-  const applyTheme = (dark: boolean) => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const applyTheme = (theme: Theme) => {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = theme;
     const key = dark ? "SwitchToLightTheme" : "SwitchToDarkTheme";
     const label = translate(key, getLanguage(document.documentElement.lang));
     if (toggle) {
@@ -101,11 +113,38 @@ export function initPreferences() {
     }
   };
 
-  selectLanguage(getLanguage(readPreference("language")));
-  applyTheme(readPreference("theme") === "dark");
+  const browserLanguage = [...navigator.languages, navigator.language]
+    .map(getLanguage)
+    .find((language) => language !== undefined);
+  const language =
+    getLanguage(readPreference("language")) ??
+    browserLanguage ??
+    defaultLanguage;
+  selectLanguage(language);
+  savePreference("language", language);
+
+  const applySystemTheme = ({
+    matches,
+  }: MediaQueryList | MediaQueryListEvent) => {
+    const theme = matches ? "dark" : "light";
+    applyTheme(theme);
+    savePreference("theme", theme);
+  };
+  if (followsSystem) {
+    savePreference("themeMode", "auto");
+    applySystemTheme(systemTheme);
+  } else {
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+  }
+  systemTheme.addEventListener("change", (event) => {
+    if (followsSystem) applySystemTheme(event);
+  });
   toggle?.addEventListener("change", () => {
-    applyTheme(toggle.checked);
-    savePreference("theme", toggle.checked ? "dark" : "light");
+    followsSystem = false;
+    const theme = toggle.checked ? "dark" : "light";
+    applyTheme(theme);
+    savePreference("themeMode", "manual");
+    savePreference("theme", theme);
   });
 
   if (!languageButton || !menu) return;
@@ -116,9 +155,20 @@ export function initPreferences() {
   languageButton.addEventListener("click", () =>
     setMenuOpen(menu.hasAttribute("hidden")),
   );
+  document.addEventListener(
+    "pointerdown",
+    ({ target }) => {
+      if (menu.hidden || !(target instanceof Node)) return;
+      if (!languageButton.contains(target) && !menu.contains(target)) {
+        setMenuOpen(false);
+      }
+    },
+    { capture: true },
+  );
   for (const option of languageOptions) {
     option.addEventListener("click", () => {
-      const language = getLanguage(option.dataset.language ?? null);
+      const language = getLanguage(option.dataset.language);
+      if (!language) return;
       selectLanguage(language);
       savePreference("language", language);
       setMenuOpen(false);

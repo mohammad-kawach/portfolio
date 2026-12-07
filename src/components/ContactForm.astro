@@ -60,6 +60,7 @@ import Localized from "./Localized.astro";
         id="contact-name"
         name="name"
         type="text"
+        dir="auto"
         autocomplete="name"
         required
         minlength="2"
@@ -78,6 +79,7 @@ import Localized from "./Localized.astro";
         id="contact-email"
         name="email"
         type="email"
+        dir="ltr"
         autocomplete="email"
         required
         {...translatedAttribute("placeholder", "YourEmail")}
@@ -94,6 +96,7 @@ import Localized from "./Localized.astro";
   <textarea
     id="contact-message"
     name="message"
+    dir="auto"
     class={styles.message}
     required
     minlength="10"

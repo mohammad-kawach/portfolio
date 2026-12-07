@@ -1,7 +1,11 @@
 ---
 import styles from "../styles/Portfolio.module.css";
 import Localized from "./Localized.astro";
-import { translatedAttribute, type TranslationKey } from "../i18n";
+import {
+  translatedAttribute,
+  type ContentLabel,
+  type TranslationKey,
+} from "../i18n";
 import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
 import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
 import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
@@ -10,7 +14,7 @@ import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
 type Project = {
   title: TranslationKey;
   description: TranslationKey;
-  technologies: string[];
+  technologies: ContentLabel[];
   metric: TranslationKey;
   link: string;
   linkLabel: TranslationKey;
@@ -23,7 +27,13 @@ const projects: Project[] = [
   {
     title: "powerIndexLearning.title",
     description: "powerIndexLearning.description",
-    technologies: ["Python", "NumPy", "Pandas", "Matplotlib", "ML"],
+    technologies: [
+      "Python",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      { label: "ProjectTagML" },
+    ],
     metric: "powerIndexLearning.metric",
     visual: "ml",
     link: "https://github.com/mohammad-kawach/power-index-learning",
@@ -32,7 +42,12 @@ const projects: Project[] = [
   {
     title: "projectMonkeyOffice.title",
     description: "projectMonkeyOffice.description",
-    technologies: ["Accounting", "E-invoice", "DATEV", "Product UX"],
+    technologies: [
+      { label: "ProjectTagAccounting" },
+      { label: "ProjectTagEInvoice" },
+      "DATEV",
+      { label: "ProjectTagProductUX" },
+    ],
     metric: "projectMonkeyOffice.metric",
     visual: "screenshots",
     images: [monkeyOfficeSales, monkeyOfficeDashboard, monkeyOfficeProjects],
@@ -43,7 +58,12 @@ const projects: Project[] = [
   {
     title: "projectMonkeyReisekosten.title",
     description: "projectMonkeyReisekosten.description",
-    technologies: ["Travel expenses", "Mileage logs", "Reports", "Exports"],
+    technologies: [
+      { label: "ProjectTagTravelExpenses" },
+      { label: "ProjectTagMileage" },
+      { label: "ProjectTagReports" },
+      { label: "ProjectTagExports" },
+    ],
     metric: "projectMonkeyReisekosten.metric",
     visual: "screenshots",
     images: [monkeyReisekosten],
@@ -140,7 +160,11 @@ const projects: Project[] = [
                     styles["me-2"],
                   ]}
                 >
-                  {technology}
+                  {typeof technology === "string" ? (
+                    <bdi>{technology}</bdi>
+                  ) : (
+                    <Localized message={technology.label} />
+                  )}
                 </span>
               ))}
             </div>

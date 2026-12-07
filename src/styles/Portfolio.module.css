@@ -503,7 +503,7 @@ progress {
   display: inline-block;
 }
 .list-inline-item:not(:last-child) {
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 .img-fluid {
@@ -1028,7 +1028,7 @@ fieldset:disabled .btn {
 }
 
 .me-2 {
-  margin-right: 0.5rem !important;
+  margin-inline-end: 0.5rem !important;
 }
 
 .mb-0 {
@@ -1102,7 +1102,7 @@ body {
 @media (min-width: 992px) {
   body {
     padding-top: 0;
-    padding-left: 17rem;
+    padding-inline-start: 17rem;
   }
 }
 h1,
@@ -1152,7 +1152,8 @@ p.lead {
     text-align: center;
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
     display: flex;
     flex-direction: column;
     width: 17rem;
@@ -1258,6 +1259,10 @@ section.resume-section .resume-section-content {
 .grid-icons {
   justify-content: center;
   align-content: center;
+}
+
+.grid-icons > .list-inline-item {
+  margin-inline-end: 0;
 }
 
 .list-inline-item {
@@ -1366,6 +1371,15 @@ section.resume-section .resume-section-content {
 
 :global(html[data-theme="dark"]) .theme-heading {
   color: var(--dark-theme-font-color);
+}
+
+:global(html[lang="ar"]) {
+  --bs-body-font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+}
+
+:global(html[lang="ar"]) :is(h2, h3, h4, h5, h6, .subheading),
+.language-options button[lang="ar"] {
+  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
 }
 
 body {
@@ -1579,7 +1593,7 @@ section.resume-section .resume-section-content {
 .hero-meta li:not(:last-child)::after {
   position: absolute;
   top: 50%;
-  right: -0.78rem;
+  inset-inline-end: -0.78rem;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -1660,6 +1674,15 @@ section.resume-section .resume-section-content {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-gap: 10px;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.skills-grid li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  line-height: 1.55;
 }
 
 @media (max-width: 767px) {
@@ -1754,7 +1777,7 @@ section.resume-section .resume-section-content {
   border-radius: 50%;
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  inset-inline-end: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1776,7 +1799,7 @@ section.resume-section .resume-section-content {
 .language-options {
   position: fixed;
   bottom: 90px;
-  right: 20px;
+  inset-inline-end: 20px;
   background-color: white;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -1796,8 +1819,7 @@ section.resume-section .resume-section-content {
   border-bottom: 10px solid transparent;
   border-top: 10px solid #b7b7b7;
   top: 100%;
-  left: 70%;
-  transform: translateX(-50%);
+  inset-inline-end: 1.15rem;
 }
 
 .language-options button {
@@ -1990,6 +2012,10 @@ section.resume-section .resume-section-content {
   min-height: 48px;
 }
 
+:global(html[dir="rtl"]) .contact-form input[type="email"]:placeholder-shown {
+  text-align: end;
+}
+
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: var(--portfolio-accent);
@@ -2042,10 +2068,6 @@ section.resume-section .resume-section-content {
   width: 46px;
   height: 46px;
   object-fit: contain;
-}
-
-.grid-item {
-  line-height: 1.55;
 }
 
 :global(html[data-theme="dark"]) .contact-form input,
@@ -2107,7 +2129,7 @@ section.resume-section .resume-section-content {
 
   .language-selection {
     top: 70px;
-    right: 12px;
+    inset-inline-end: 12px;
     bottom: auto;
     width: 50px;
     height: 50px;
@@ -2115,7 +2137,7 @@ section.resume-section .resume-section-content {
 
   .language-options {
     top: 128px;
-    right: 12px;
+    inset-inline-end: 12px;
     bottom: auto;
   }
 

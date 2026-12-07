@@ -1,5 +1,6 @@
 ---
 import styles from "../styles/Portfolio.module.css";
+import { translatedAttribute } from "../i18n";
 import { socialIcons } from "../utils/constants";
 ---
 
@@ -10,8 +11,12 @@ import { socialIcons } from "../utils/constants";
       href={socialIcon.href}
       rel="noreferrer"
       target="_blank"
-      aria-label={socialIcon.label}
-      title={socialIcon.label}
+      {...(typeof socialIcon.label === "string"
+        ? { "aria-label": socialIcon.label, title: socialIcon.label }
+        : {
+            ...translatedAttribute("aria-label", socialIcon.label.label),
+            ...translatedAttribute("title", socialIcon.label.label),
+          })}
     >
       <i class={socialIcon.iconClass} aria-hidden="true"></i>
     </a>

@@ -5,7 +5,6 @@ import {
   selectableLanguages,
   translatedAttribute,
 } from "../i18n";
-import Localized from "./Localized.astro";
 ---
 
 <div>
@@ -19,14 +18,16 @@ import Localized from "./Localized.astro";
     <i class="fa-solid fa-language fa-2x" aria-hidden="true"></i>
   </button>
   <div class={styles["language-options"]} id="language-options" hidden>
-    {selectableLanguages.map(({ code, label }) => (
-      <Localized
-        as="button"
+    {selectableLanguages.map(({ code, label, direction }) => (
+      <button
         type="button"
+        lang={code}
+        dir={direction}
         data-language={code}
         aria-pressed={code === defaultLanguage ? "true" : "false"}
-        message={label}
-      />
+      >
+        {label}
+      </button>
     ))}
   </div>
 </div>

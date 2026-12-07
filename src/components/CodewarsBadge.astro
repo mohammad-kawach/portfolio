@@ -1,5 +1,6 @@
 ---
 import styles from "../styles/Portfolio.module.css";
+import { translatedAttribute } from "../i18n";
 ---
 
 <a
@@ -11,6 +12,6 @@ import styles from "../styles/Portfolio.module.css";
   <img
     class={styles["codewars-badge"]}
     src="https://www.codewars.com/users/mohammad-kawash/badges/large"
-    alt="CodeWars Badges"
+    {...translatedAttribute("alt", "CodewarsBadgeAlt")}
   />
 </a>
