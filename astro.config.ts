@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://mohammadkawash.vercel.app",
+  site: "https://www.kawash.de",
   output: "static",
 });

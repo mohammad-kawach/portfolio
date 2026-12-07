@@ -1,6 +1,6 @@
 # Mohammad Kawash Portfolio
 
-Mohammad Kawash’s software developer portfolio. The site brings together work experience, selected projects, education, skills, interests, and a contact form. This README is the project guide for setup, architecture, content edits, dependencies, and deployment. [Live portfolio](https://mohammadkawash.vercel.app/)
+Mohammad Kawash’s software developer portfolio. The site brings together work experience, selected projects, education, skills, interests, and a contact form. This README is the project guide for setup, architecture, content edits, dependencies, and deployment. [Live portfolio](https://www.kawash.de/)
 
 ## Contents
 
@@ -98,7 +98,9 @@ The dev server and production build transpile TypeScript. Run `npm run check` to
 
 ## Search and social previews
 
-The `site` setting in `astro.config.ts` is the production origin for the homepage’s canonical link, Open Graph URL, and sitemap. If the production domain changes, update that setting and rebuild. The static `/robots.txt` points crawlers to `/sitemap.xml`, which lists the homepage. Section anchors and the browser language preference share that URL. [Google canonical URL guide](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Google sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+The `site` setting in `astro.config.ts` points to `https://www.kawash.de/`, the HTTPS host Vercel serves after redirecting `kawash.de`. It supplies the homepage canonical link, Open Graph URLs, structured profile URLs, and sitemap. If the production domain changes, update that setting and rebuild. The static `/robots.txt` points crawlers to `/sitemap.xml`, which lists the homepage. Section anchors and the browser language preference share that URL. [Google canonical URL guide](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Google sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+In the `kawash.de` domain property in Search Console, submit `https://www.kawash.de/sitemap.xml` and inspect `https://www.kawash.de/` after deployment. The live test checks whether Google can fetch and index the current page. The main URL Inspection result reports whether Google has indexed it and which canonical URL Google selected. Request indexing once after a successful live test if the homepage is missing from Google. [Google URL Inspection](https://support.google.com/webmasters/answer/9012289) · [Request a recrawl](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
 
 `PortfolioLayout.astro` supplies the English title and description, the Open Graph and X card tags, and `ProfilePage` JSON-LD with a `Person` entity. The structured profile contains the same public name, job title, portrait, and homepage URL shown by the portfolio. Separate German search and social metadata is deferred until German has its own crawlable URL. Visitors can still switch languages on the homepage. [Open Graph protocol](https://ogp.me/) · [Profile page structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page) · [Localized URLs](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
