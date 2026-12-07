@@ -1,0 +1,15 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+import { translate, type TranslationKey } from "../i18n";
+
+type Props<Tag extends HTMLTag = "span"> = Polymorphic<{
+  as: Tag;
+  message: TranslationKey;
+}>;
+
+const { as: Tag = "span", message, ...attributes } = Astro.props;
+---
+
+<Tag {...attributes} data-i18n={message}>
+  {translate(message)}
+</Tag>

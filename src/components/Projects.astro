@@ -1,0 +1,162 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+import { translatedAttribute, type TranslationKey } from "../i18n";
+import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
+import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
+import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
+import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
+
+type Project = {
+  title: TranslationKey;
+  description: TranslationKey;
+  technologies: string[];
+  metric: TranslationKey;
+  link: string;
+  linkLabel: TranslationKey;
+} & (
+  | { visual: "ml" }
+  | { visual: "screenshots"; images: ImageMetadata[]; alt: TranslationKey }
+);
+
+const projects: Project[] = [
+  {
+    title: "powerIndexLearning.title",
+    description: "powerIndexLearning.description",
+    technologies: ["Python", "NumPy", "Pandas", "Matplotlib", "ML"],
+    metric: "powerIndexLearning.metric",
+    visual: "ml",
+    link: "https://github.com/mohammad-kawach/power-index-learning",
+    linkLabel: "ViewCode",
+  },
+  {
+    title: "projectMonkeyOffice.title",
+    description: "projectMonkeyOffice.description",
+    technologies: ["Accounting", "E-invoice", "DATEV", "Product UX"],
+    metric: "projectMonkeyOffice.metric",
+    visual: "screenshots",
+    images: [monkeyOfficeSales, monkeyOfficeDashboard, monkeyOfficeProjects],
+    link: "https://www.monkey-office.de/products/monkeyoffice/index.php",
+    linkLabel: "ViewProject",
+    alt: "PROSALDO_MONKEY_OFFICE_IMAGE_ALT",
+  },
+  {
+    title: "projectMonkeyReisekosten.title",
+    description: "projectMonkeyReisekosten.description",
+    technologies: ["Travel expenses", "Mileage logs", "Reports", "Exports"],
+    metric: "projectMonkeyReisekosten.metric",
+    visual: "screenshots",
+    images: [monkeyReisekosten],
+    link: "https://www.monkey-office.de/products/monkeyreisekosten/index.php",
+    linkLabel: "ViewProject",
+    alt: "PROSALDO_MONKEY_REISEKOSTEN_IMAGE_ALT",
+  },
+];
+---
+
+<section class={styles["resume-section"]} id="projects">
+  <div class={styles["resume-section-content"]}>
+    <Localized
+      as="h2"
+      class:list={[styles["theme-heading"], styles["mb-5"]]}
+      message="Projects"
+    />
+    <Localized as="p" class={styles["section-intro"]} message="ProjectsIntro" />
+    <div class={styles.row}>
+      {projects.map((project) => (
+        <div
+          class:list={[styles["col-lg-4"], styles["col-md-6"], styles["mb-4"]]}
+        >
+          <div
+            class:list={[styles.card, styles["project-card"], styles["h-100"]]}
+          >
+            {project.visual === "ml" ? (
+              <div class={styles["project-ml-visual"]} aria-hidden="true">
+                <div class={styles["project-ml-node"]}>q</div>
+                <div
+                  class:list={[
+                    styles["project-ml-bar"],
+                    styles["project-ml-bar-one"],
+                  ]}
+                ></div>
+                <div
+                  class:list={[
+                    styles["project-ml-bar"],
+                    styles["project-ml-bar-two"],
+                  ]}
+                ></div>
+                <div
+                  class:list={[
+                    styles["project-ml-bar"],
+                    styles["project-ml-bar-three"],
+                  ]}
+                ></div>
+                <Localized
+                  as="div"
+                  class={styles["project-ml-output"]}
+                  message={project.metric}
+                />
+              </div>
+            ) : (
+              <div class={styles["project-image-strip"]}>
+                {project.images.map((image) => (
+                  <img
+                    src={image.src}
+                    {...translatedAttribute("alt", project.alt)}
+                    loading="lazy"
+                  />
+                ))}
+              </div>
+            )}
+            <div class={styles["card-body"]}>
+              <Localized
+                as="div"
+                class={styles["project-card-meta"]}
+                message={project.metric}
+              />
+              <Localized
+                as="h5"
+                class={styles["card-title"]}
+                message={project.title}
+              />
+              <Localized
+                as="p"
+                class={styles["card-text"]}
+                message={project.description}
+              />
+              <div class:list={["technologies", styles["mb-3"]]}>
+                {project.technologies.map((technology) => (
+                  <span
+                    class:list={[
+                      styles.badge,
+                      styles["bg-primary"],
+                      styles["me-2"],
+                    ]}
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+              <div
+                class:list={[styles["d-flex"], styles["justify-content-end"]]}
+              >
+                <Localized
+                  as="a"
+                  href={project.link}
+                  class:list={[
+                    styles.btn,
+                    styles["btn-secondary"],
+                    styles["project-link-button"],
+                  ]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  message={project.linkLabel}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

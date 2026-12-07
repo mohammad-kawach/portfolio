@@ -1,0 +1,33 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+---
+
+<div
+  class={`${styles["d-flex"]} ${styles["flex-column"]} ${styles["flex-md-row"]} ${styles["justify-content-between"]} ${styles["mb-5"]}`}
+>
+  <div class={styles["flex-grow-1"]}>
+    <h3 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
+      <Localized message="BACHELORS_FIELD_OF_STUDY" />{" "}
+      <span class={styles["text-primary"]}>/</span>{" "}
+      <Localized message="BACHELORS_UNIVERSITY" />
+    </h3>
+    <Localized
+      as="div"
+      class={`${styles["text-primary"]} ${styles.subheading} ${styles["mb-3"]}`}
+      message="BACHELORS_DEGREE_LEVEL"
+    />
+    <Localized as="p" message="BACHELORS_DESCRIPTION" />
+    <strong class={styles["text-primary"]}>
+      <Localized message="Graduation_Percentage" />:{" "}
+      <Localized message="BACHELORS_PERCENTAGE" />
+    </strong>
+  </div>
+  <div class={styles["flex-shrink-0"]}>
+    <Localized
+      as="span"
+      class={styles["text-primary"]}
+      message="BACHELORS_PERIOD"
+    />
+  </div>
+</div>

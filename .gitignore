@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Astro and local configuration
+.astro/
+.env
+.env.*
+!.env.example

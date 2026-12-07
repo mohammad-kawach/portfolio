@@ -1,0 +1,34 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import type { TranslationKey } from "../i18n";
+import Localized from "./Localized.astro";
+
+interface Props {
+  heading: TranslationKey;
+  skills: readonly (string | { label: TranslationKey })[];
+}
+
+const { heading, skills } = Astro.props;
+---
+
+<div class={styles["mb-3"]}>
+  <Localized
+    as="div"
+    class:list={[styles.subheading, styles["mb-3"]]}
+    message={heading}
+  />
+  <ul class:list={["fa-ul", styles["mb-0"], styles["skills-grid"]]}>
+    {skills.map((skill) => (
+      <li class={styles["grid-item"]}>
+        <span class="fa-li">
+          <i class="fas fa-check" aria-hidden="true"></i>
+        </span>
+        {typeof skill === "string" ? (
+          skill
+        ) : (
+          <Localized message={skill.label} />
+        )}
+      </li>
+    ))}
+  </ul>
+</div>

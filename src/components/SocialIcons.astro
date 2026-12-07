@@ -1,0 +1,19 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import { socialIcons } from "../utils/constants";
+---
+
+<div class={styles["social-icons"]}>
+  {socialIcons.map((socialIcon) => (
+    <a
+      class={styles["social-icon"]}
+      href={socialIcon.href}
+      rel="noreferrer"
+      target="_blank"
+      aria-label={socialIcon.label}
+      title={socialIcon.label}
+    >
+      <i class={socialIcon.iconClass} aria-hidden="true"></i>
+    </a>
+  ))}
+</div>

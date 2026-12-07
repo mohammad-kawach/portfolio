@@ -1,0 +1,25 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import { translate } from "../i18n";
+import Localized from "./Localized.astro";
+
+const paragraphs = translate("InterestsDescription").split("\n\n");
+---
+
+<section class={styles["resume-section"]} id="interests">
+  <div class={styles["resume-section-content"]}>
+    <Localized
+      as="h2"
+      class:list={[styles["theme-heading"], styles["mb-5"]]}
+      message="Interests"
+    />
+    <div
+      class={styles["interests-copy"]}
+      data-i18n-paragraphs="InterestsDescription"
+    >
+      {paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>

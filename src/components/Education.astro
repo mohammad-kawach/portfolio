@@ -1,0 +1,18 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+import BachelorsDegree from "./BachelorsDegree.astro";
+import MastersDegree from "./MastersDegree.astro";
+---
+
+<section class={styles["resume-section"]} id="education">
+  <div class={styles["resume-section-content"]}>
+    <Localized
+      as="h2"
+      class={`${styles["theme-heading"]} ${styles["mb-5"]}`}
+      message="Education"
+    />
+    <MastersDegree />
+    <BachelorsDegree />
+  </div>
+</section>

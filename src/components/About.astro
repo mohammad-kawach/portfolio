@@ -1,0 +1,98 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+import CodewarsBadge from "./CodewarsBadge.astro";
+import SocialIcons from "./SocialIcons.astro";
+import personal from "../assets/img/profile-pic.png";
+import { translatedAttribute, type TranslationKey } from "../i18n";
+
+const heroHighlights = [
+  {
+    value: "heroHighlightExperienceValue",
+    label: "heroHighlightExperienceLabel",
+  },
+  { value: "heroHighlightProductsValue", label: "heroHighlightProductsLabel" },
+  { value: "heroHighlightStudiesValue", label: "heroHighlightStudiesLabel" },
+] as const satisfies readonly {
+  value: TranslationKey;
+  label: TranslationKey;
+}[];
+
+const heroMeta = [
+  "CurrentRoleText",
+  "BasedInText",
+  "CurrentFocusText",
+] as const;
+---
+
+<section
+  class={`${styles["resume-section"]} ${styles["hero-section"]}`}
+  id="about"
+>
+  <div class={styles["resume-section-content"]}>
+    <div class={styles["hero-layout"]}>
+      <div class={styles["hero-copy"]}>
+        <Localized as="p" class={styles.eyebrow} message="heroEyebrow" />
+        <div class={styles["grid-container"]}>
+          <span class={styles["d-lg-none"]}>
+            <img
+              class={`${styles["img-fluid"]} ${styles["img-profile"]} ${styles["rounded-circle"]} ${styles["mx-auto"]} ${styles["mb-2"]}`}
+              src={personal.src}
+              {...translatedAttribute("alt", "profilePhotoAlt")}
+            />
+          </span>
+          <div class="info">
+            <h1 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
+              Mohammad <span class={styles["text-primary"]}>Kawash</span>
+            </h1>
+            <Localized
+              as="div"
+              class={`${styles.subheading} ${styles["hero-subheading"]} ${styles["mb-4"]}`}
+              message="profession"
+            />
+          </div>
+        </div>
+        <ul
+          class={styles["hero-meta"]}
+          {...translatedAttribute("aria-label", "ProfileSummary")}
+        >
+          {heroMeta.map((item) => (
+            <Localized as="li" message={item} />
+          ))}
+        </ul>
+        <Localized
+          as="p"
+          class={`${styles.lead} ${styles["hero-lead"]} ${styles["mb-4"]}`}
+          message="aboutMe"
+        />
+        <div class={`${styles["hero-actions"]} ${styles["mb-4"]}`}>
+          <Localized
+            as="a"
+            class={`${styles.btn} ${styles["btn-primary"]}`}
+            href="#projects"
+            message="heroPrimaryAction"
+          />
+          <Localized
+            as="a"
+            class={`${styles.btn} ${styles["btn-outline-primary"]}`}
+            href="mailto:mohammad.kawash@proton.me"
+            message="heroSecondaryAction"
+          />
+        </div>
+        <div
+          class={styles["hero-highlights"]}
+          {...translatedAttribute("aria-label", "heroHighlights")}
+        >
+          {heroHighlights.map((highlight) => (
+            <div class={`${styles["hero-highlight"]}`}>
+              <Localized as="strong" message={highlight.value} />
+              <Localized message={highlight.label} />
+            </div>
+          ))}
+        </div>
+        <CodewarsBadge />
+        <SocialIcons />
+      </div>
+    </div>
+  </div>
+</section>

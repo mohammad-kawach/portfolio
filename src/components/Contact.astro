@@ -1,0 +1,17 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+import ContactForm from "./ContactForm.astro";
+---
+
+<section class={styles["resume-section"]} id="contact">
+  <div class={styles["resume-section-content"]}>
+    <Localized
+      as="h2"
+      class={`${styles["theme-heading"]} ${styles["mb-3"]}`}
+      message="ContactMe"
+    />
+    <Localized as="p" class={styles["section-intro"]} message="sendMeMessage" />
+    <ContactForm />
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import styles from "../styles/Portfolio.module.css";
+
+interface Props {
+  certificateName: string;
+  certificateSource: string;
+  description: string;
+  certificateURL: string;
+}
+
+const { certificateName, certificateSource, description, certificateURL } =
+  Astro.props;
+---
+
+<div
+  class={`${styles["d-flex"]} ${styles["flex-column"]} ${styles["flex-md-row"]} ${styles["justify-content-between"]} ${styles["mb-5"]}`}
+>
+  <div class={styles["flex-grow-1"]}>
+    <h3 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
+      {certificateName}
+    </h3>
+    <h5
+      class:list={[styles.subheading, styles["mb-2"], styles["text-primary"]]}
+    >
+      {certificateSource}
+    </h5>
+
+    <p>{description}</p>
+    <a
+      class={`${styles.btn} ${styles["btn-secondary"]} ${styles["mb-3"]}`}
+      href={certificateURL}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {certificateName}
+    </a>
+  </div>
+</div>

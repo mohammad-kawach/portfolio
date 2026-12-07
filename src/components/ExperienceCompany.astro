@@ -1,0 +1,104 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+import { translatedAttribute } from "../i18n";
+import type { ExperienceEntry } from "../utils/constants";
+
+interface Props {
+  experience: ExperienceEntry;
+}
+
+const { experience } = Astro.props;
+const projectItems = Array.isArray(experience.PROJECTS)
+  ? experience.PROJECTS
+  : [];
+const projectLink =
+  typeof experience.PROJECTS === "string" ? experience.PROJECTS : undefined;
+---
+
+<div
+  class={`${styles["d-flex"]} ${styles["flex-column"]} ${styles["flex-md-row"]} ${styles["justify-content-between"]} ${styles["mb-5"]}`}
+>
+  <div class={styles["flex-grow-1"]}>
+    <h3 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
+      {experience.COMPANY_NAME}
+    </h3>
+    {experience.LOCATION && (
+      <Localized
+        as="h5"
+        class={`${styles.subheading} ${styles["mb-2"]} ${styles["text-primary"]}`}
+        message={experience.LOCATION}
+      />
+    )}
+    <Localized
+      as="div"
+      class={`${styles.subheading} ${styles["mb-2"]} ${styles["text-primary"]}`}
+      message={experience.POSITION}
+    />
+    <div class={`${styles["flex-shrink-0"]} ${styles["mb-2"]}`}>
+      <Localized
+        as="span"
+        class={styles["text-primary"]}
+        message={experience.PERIOD}
+      />
+    </div>
+    <Localized as="p" message={experience.DESCRIPTION} />
+    {experience.CERTIFICATE_NAME && experience.CERTIFICATE_URL && (
+      <Localized
+        as="a"
+        class={`${styles.btn} ${styles["btn-secondary"]} ${styles["mb-3"]}`}
+        href={experience.CERTIFICATE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        message={experience.CERTIFICATE_NAME}
+      />
+    )}
+    {projectLink && (
+      <Localized
+        as="a"
+        class={`${styles["text-primary"]} ${styles["projects-link"]}`}
+        href={projectLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        message="Projects"
+      />
+    )}
+    {projectItems.length > 0 && (
+      <div class={styles["experience-project-grid"]}>
+        {projectItems.map((project) => (
+          <article class={`${styles["experience-project"]}`}>
+            {project.IMAGES && project.IMAGES.length > 0 && (
+              <div class={styles["experience-project-images"]}>
+                {project.IMAGES.map((image) => (
+                  <img
+                    src={image.src}
+                    {...translatedAttribute("alt", project.ALT)}
+                    loading="lazy"
+                  />
+                ))}
+              </div>
+            )}
+            <div class={styles["experience-project-body"]}>
+              <h4
+                class={`${styles["theme-heading"]} ${styles["experience-project-title"]}`}
+              >
+                <Localized message={project.NAME} />
+              </h4>
+              <Localized as="p" message={project.DESCRIPTION} />
+              {project.URL && (
+                <Localized
+                  as="a"
+                  class={`${styles["text-primary"]} ${styles["projects-link"]}`}
+                  href={project.URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  message="ViewProject"
+                />
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</div>

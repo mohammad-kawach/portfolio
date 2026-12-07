@@ -1,0 +1,76 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import personal from "../assets/img/profile-pic.png";
+import Localized from "./Localized.astro";
+import ThemeToggler from "./ThemeToggler.astro";
+import { translatedAttribute, type TranslationKey } from "../i18n";
+
+const navItems = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#education", label: "Education" },
+  { href: "#skills", label: "Skills" },
+  { href: "#interests", label: "Interests" },
+  { href: "#contact", label: "Contact_Me" },
+] as const satisfies readonly { href: string; label: TranslationKey }[];
+---
+
+<nav
+  class:list={[
+    styles.navbar,
+    styles["navbar-expand-lg"],
+    styles["navbar-dark"],
+    styles["bg-primary"],
+    styles["fixed-top"],
+  ]}
+  id="sideNav"
+>
+  <a class={styles["navbar-brand"]} href="#page-top">
+    <span class:list={[styles["d-block"], styles["d-lg-none"]]}>
+      Mohammad Kawash
+    </span>
+    <span class:list={[styles["d-none"], styles["d-lg-block"]]}>
+      <img
+        class:list={[
+          styles["img-fluid"],
+          styles["img-profile"],
+          styles["rounded-circle"],
+          styles["mx-auto"],
+          styles["mb-2"],
+        ]}
+        src={personal.src}
+        {...translatedAttribute("alt", "profilePhotoAlt")}
+      />
+    </span>
+  </a>
+  <button
+    class={styles["navbar-toggler"]}
+    type="button"
+    aria-controls="navbarResponsive"
+    aria-expanded="false"
+    {...translatedAttribute("aria-label", "ToggleNavigation")}
+  >
+    <span class={styles["navbar-toggler-icon"]}></span>
+  </button>
+  <div
+    class:list={[styles.collapse, styles["navbar-collapse"]]}
+    id="navbarResponsive"
+  >
+    <ul class={styles["navbar-nav"]}>
+      {navItems.map(({ href, label }) => (
+        <li class={styles["nav-item"]}>
+          <Localized
+            as="a"
+            class={styles["nav-link"]}
+            href={href}
+            message={label}
+          />
+        </li>
+      ))}
+      <li class:list={[styles["nav-item"], styles["nav-utility"]]}>
+        <ThemeToggler />
+      </li>
+    </ul>
+  </div>
+</nav>

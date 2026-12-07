@@ -1,0 +1,19 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+import ExperienceCompany from "./ExperienceCompany.astro";
+import { WORK_EXPERIENCE } from "../utils/constants";
+---
+
+<section class={styles["resume-section"]} id="experience">
+  <div class={styles["resume-section-content"]}>
+    <Localized
+      as="h2"
+      class={`${styles["theme-heading"]} ${styles["mb-5"]}`}
+      message="Experience"
+    />
+    {Object.values(WORK_EXPERIENCE).map((experience) => (
+      <ExperienceCompany experience={experience} />
+    ))}
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Localized from "./Localized.astro";
+---
+
+<div
+  class={`${styles["d-flex"]} ${styles["flex-column"]} ${styles["flex-md-row"]} ${styles["justify-content-between"]} ${styles["mb-5"]}`}
+>
+  <div class={styles["flex-grow-1"]}>
+    <h3 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
+      <Localized message="MASTERS_FIELD_OF_STUDY" />{" "}
+      <span class={styles["text-primary"]}>/</span>{" "}
+      <Localized message="MASTERS_UNIVERSITY" />
+    </h3>
+    <Localized
+      as="div"
+      class={`${styles["text-primary"]} ${styles.subheading} ${styles["mb-3"]}`}
+      message="MASTERS_DEGREE_LEVEL"
+    />
+    <Localized as="p" message="MASTERS_DESCRIPTION" />
+    <Localized
+      as="a"
+      class={`${styles["text-primary"]} ${styles["projects-link"]}`}
+      href="https://www.b-tu.de/en/artificial-intelligence-ms"
+      target="_blank"
+      rel="noopener noreferrer"
+      message="ViewProgram"
+    />
+  </div>
+  <div class={styles["flex-shrink-0"]}>
+    <Localized
+      as="span"
+      class={styles["text-primary"]}
+      message="MASTERS_PERIOD"
+    />
+  </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import {
+  defaultLanguage,
+  selectableLanguages,
+  translatedAttribute,
+} from "../i18n";
+import Localized from "./Localized.astro";
+---
+
+<div>
+  <button
+    class={styles["language-selection"]}
+    type="button"
+    aria-expanded="false"
+    aria-controls="language-options"
+    {...translatedAttribute("aria-label", "LanguageSelector")}
+  >
+    <i class="fa-solid fa-language fa-2x" aria-hidden="true"></i>
+  </button>
+  <div class={styles["language-options"]} id="language-options" hidden>
+    {selectableLanguages.map(({ code, label }) => (
+      <Localized
+        as="button"
+        type="button"
+        data-language={code}
+        aria-pressed={code === defaultLanguage ? "true" : "false"}
+        message={label}
+      />
+    ))}
+  </div>
+</div>

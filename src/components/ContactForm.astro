@@ -1,0 +1,116 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import { translatedAttribute } from "../i18n";
+import Localized from "./Localized.astro";
+---
+
+<div
+  class:list={[
+    styles.alert,
+    styles["alert-info"],
+    styles["d-flex"],
+    styles["justify-content-between"],
+  ]}
+  role="status"
+  data-contact-alert="success"
+  hidden
+>
+  <Localized message="EmailThanking" />
+  <button
+    class={styles["alert-close"]}
+    type="button"
+    data-dismiss-alert
+    {...translatedAttribute("aria-label", "CloseAlert")}
+  >
+    <span class="fa fa-close fa-lg" aria-hidden="true"></span>
+  </button>
+</div>
+<div
+  class:list={[
+    styles.alert,
+    styles["alert-danger"],
+    styles["d-flex"],
+    styles["justify-content-between"],
+  ]}
+  role="alert"
+  data-contact-alert="error"
+  hidden
+>
+  <Localized message="ErrSendingEmail" />
+  <button
+    class={styles["alert-close"]}
+    type="button"
+    data-dismiss-alert
+    {...translatedAttribute("aria-label", "CloseAlert")}
+  >
+    <span class="fa fa-close fa-lg" aria-hidden="true"></span>
+  </button>
+</div>
+
+<form id="contact-form" class={styles["contact-form"]} novalidate>
+  <div class={styles["sender-info"]}>
+    <div>
+      <Localized
+        as="label"
+        class={styles["visually-hidden"]}
+        for="contact-name"
+        message="YourName"
+      />
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        minlength="2"
+        {...translatedAttribute("placeholder", "YourName")}
+      />
+      <p class={styles["error-msg"]} id="contact-name-error" hidden></p>
+    </div>
+    <div>
+      <Localized
+        as="label"
+        class={styles["visually-hidden"]}
+        for="contact-email"
+        message="YourEmail"
+      />
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        {...translatedAttribute("placeholder", "YourEmail")}
+      />
+      <p class={styles["error-msg"]} id="contact-email-error" hidden></p>
+    </div>
+  </div>
+  <Localized
+    as="label"
+    class={styles["visually-hidden"]}
+    for="contact-message"
+    message="YourMessage"
+  />
+  <textarea
+    id="contact-message"
+    name="message"
+    class={styles.message}
+    required
+    minlength="10"
+    {...translatedAttribute("placeholder", "YourMessage")}
+  ></textarea>
+  <p
+    class:list={[styles["error-msg"], styles["mb-4"], styles["mt-2"]]}
+    id="contact-message-error"
+    hidden
+  ></p>
+  <div class={styles.sending}>
+    <Localized
+      as="button"
+      class:list={[styles.btn, styles["btn-primary"]]}
+      type="submit"
+      disabled
+      message="Submit"
+    />
+  </div>
+</form>

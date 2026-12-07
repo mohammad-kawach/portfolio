@@ -1,0 +1,56 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import About from "../components/About.astro";
+import Awards from "../components/Awards.astro";
+import Certificates from "../components/Certificates.astro";
+import Contact from "../components/Contact.astro";
+import Education from "../components/Education.astro";
+import Experience from "../components/Experience.astro";
+import Interests from "../components/Interests.astro";
+import Language from "../components/Language.astro";
+import Navigation from "../components/Navigation.astro";
+import Projects from "../components/Projects.astro";
+import Skills from "../components/Skills.astro";
+import styles from "../styles/Portfolio.module.css";
+---
+
+<PortfolioLayout>
+  <Navigation />
+  <main
+    class:list={[
+      styles["container-fluid"],
+      styles["p-0"],
+      styles["portfolio-main"],
+    ]}
+  >
+    <div class={styles["page-shell"]}>
+      <About />
+      <hr class={styles["m-0"]} />
+      <Experience />
+      <hr class={styles["m-0"]} />
+      <Projects />
+      <hr class={styles["m-0"]} />
+      <Certificates hidden />
+      <hr class={styles["m-0"]} hidden />
+      <Education />
+      <hr class={styles["m-0"]} />
+      <Skills />
+      <hr class={styles["m-0"]} />
+      <Interests />
+      <hr class={styles["m-0"]} />
+      <Awards hidden />
+      <hr class={styles["m-0"]} hidden />
+      <Contact />
+      <Language />
+    </div>
+  </main>
+</PortfolioLayout>
+<script>
+  import { initPreferences } from "../scripts/preferences";
+  import { initNavigation } from "../scripts/navigation";
+  import { initContactForm } from "../scripts/contact-form";
+
+  initPreferences();
+  initNavigation();
+  initContactForm();
+</script>

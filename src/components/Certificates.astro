@@ -1,0 +1,22 @@
+---
+import styles from "../styles/Portfolio.module.css";
+import Certificate from "./Certificate.astro";
+
+interface Props {
+  hidden?: boolean;
+}
+
+const { hidden = false } = Astro.props;
+---
+
+<section class={styles["resume-section"]} id="certificates" hidden={hidden}>
+  <div class={styles["resume-section-content"]}>
+    <h2 class={`${styles["theme-heading"]} ${styles["mb-5"]}`}>Certificates</h2>
+    <Certificate
+      certificateName="AWS Cloud Practitioner"
+      certificateSource="AWS"
+      description="AWS Cloud Practitioner"
+      certificateURL="#"
+    />
+  </div>
+</section>
