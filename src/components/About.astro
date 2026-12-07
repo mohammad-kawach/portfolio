@@ -3,7 +3,7 @@ import styles from "../styles/Portfolio.module.css";
 import Localized from "./Localized.astro";
 import CodewarsBadge from "./CodewarsBadge.astro";
 import SocialIcons from "./SocialIcons.astro";
-import personal from "../assets/img/profile-pic.png";
+import Portrait from "./Portrait.astro";
 import { translatedAttribute, type TranslationKey } from "../i18n";
 
 const heroHighlights = [
@@ -35,11 +35,7 @@ const heroMeta = [
         <Localized as="p" class={styles.eyebrow} message="heroEyebrow" />
         <div class={styles["grid-container"]}>
           <span class={styles["d-lg-none"]}>
-            <img
-              class={`${styles["img-fluid"]} ${styles["img-profile"]} ${styles["rounded-circle"]} ${styles["mx-auto"]} ${styles["mb-2"]}`}
-              src={personal.src}
-              {...translatedAttribute("alt", "profilePhotoAlt")}
-            />
+            <Portrait />
           </span>
           <div class="info">
             <h1 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>

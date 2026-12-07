@@ -1,6 +1,8 @@
 ---
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import styles from "../styles/Portfolio.module.css";
 import { translatedAttribute } from "../i18n";
+import Icon from "./Icon.astro";
 import Localized from "./Localized.astro";
 ---
 
@@ -22,7 +24,7 @@ import Localized from "./Localized.astro";
     data-dismiss-alert
     {...translatedAttribute("aria-label", "CloseAlert")}
   >
-    <span class="fa fa-close fa-lg" aria-hidden="true"></span>
+    <Icon icon={faXmark} size={1.25} />
   </button>
 </div>
 <div
@@ -43,7 +45,7 @@ import Localized from "./Localized.astro";
     data-dismiss-alert
     {...translatedAttribute("aria-label", "CloseAlert")}
   >
-    <span class="fa fa-close fa-lg" aria-hidden="true"></span>
+    <Icon icon={faXmark} size={1.25} />
   </button>
 </div>
 

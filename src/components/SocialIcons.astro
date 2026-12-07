@@ -2,6 +2,7 @@
 import styles from "../styles/Portfolio.module.css";
 import { translatedAttribute } from "../i18n";
 import { socialIcons } from "../utils/constants";
+import Icon from "./Icon.astro";
 ---
 
 <div class={styles["social-icons"]}>
@@ -18,7 +19,7 @@ import { socialIcons } from "../utils/constants";
             ...translatedAttribute("title", socialIcon.label.label),
           })}
     >
-      <i class={socialIcon.iconClass} aria-hidden="true"></i>
+      <Icon icon={socialIcon.icon} />
     </a>
   ))}
 </div>

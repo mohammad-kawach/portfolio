@@ -54,7 +54,7 @@
     rgba(255, 255, 255, 0.15),
     rgba(255, 255, 255, 0)
   );
-  --bs-body-font-family: Muli, -apple-system, BlinkMacSystemFont, Segoe UI,
+  --bs-body-font-family: Mulish, -apple-system, BlinkMacSystemFont, Segoe UI,
     Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji,
     Segoe UI Symbol, Noto Color Emoji;
   --bs-body-font-size: 1rem;
@@ -1342,6 +1342,9 @@ section.resume-section .resume-section-content {
   --portfolio-surface-soft: #f5f7f8;
   --portfolio-border: rgba(38, 50, 56, 0.12);
   --portfolio-accent: #0f766e;
+  --portfolio-accent-text: var(--portfolio-accent);
+  --portfolio-link: var(--portfolio-primary);
+  --portfolio-link-hover: var(--portfolio-primary-dark);
   --dark-theme-background-color: #171a1d;
   --dark-theme-surface-color: #20252a;
   --dark-theme-font-color: #d9dedb;
@@ -1349,6 +1352,12 @@ section.resume-section .resume-section-content {
   --dark-theme-input-background-color: #22272e;
   --dark-theme-input-border-color: #56636b;
   --dark-theme-input-font-color: #f4f6f5;
+}
+
+:global(html[data-theme="dark"]) {
+  --portfolio-accent-text: #5eead4;
+  --portfolio-link: #f2a58b;
+  --portfolio-link-hover: #ffd2be;
 }
 
 * {
@@ -1374,7 +1383,7 @@ section.resume-section .resume-section-content {
 }
 
 :global(html[lang="ar"]) {
-  --bs-body-font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --bs-body-font-family: "Noto Sans Arabic", Mulish, Tahoma, Arial, sans-serif;
 }
 
 :global(html[lang="ar"]) :is(h2, h3, h4, h5, h6, .subheading),
@@ -1430,7 +1439,7 @@ h3 {
 }
 
 .text-primary {
-  color: var(--portfolio-primary) !important;
+  color: var(--portfolio-link) !important;
 }
 
 .bg-primary,
@@ -1439,12 +1448,12 @@ h3 {
 }
 
 a {
-  color: var(--portfolio-primary);
+  color: var(--portfolio-link);
 }
 
 a:hover,
 a:focus {
-  color: var(--portfolio-primary-dark);
+  color: var(--portfolio-link-hover);
 }
 
 .btn {
@@ -1466,8 +1475,8 @@ a:focus {
 }
 
 .btn-outline-primary {
-  --bs-btn-color: var(--portfolio-primary);
-  --bs-btn-border-color: rgba(169, 79, 46, 0.42);
+  --bs-btn-color: var(--portfolio-link);
+  --bs-btn-border-color: var(--portfolio-link);
   --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: var(--portfolio-primary);
   --bs-btn-hover-border-color: var(--portfolio-primary);
@@ -1506,11 +1515,12 @@ a:focus {
 :global(#sideNav) .nav-link {
   border-radius: 8px;
   margin: 0.08rem 0.8rem;
+  color: #fff;
 }
 
-:global(#sideNav) .nav-link:hover,:global(
-#sideNav) .nav-link:focus {
-  background: rgba(255, 255, 255, 0.12);
+:global(#sideNav) .nav-link:hover,
+:global(#sideNav) .nav-link:focus {
+  background: rgba(0, 0, 0, 0.12);
   color: #fff;
 }
 
@@ -1559,7 +1569,7 @@ section.resume-section .resume-section-content {
 
 .eyebrow {
   margin-bottom: 0.85rem;
-  color: var(--portfolio-accent);
+  color: var(--portfolio-accent-text);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -1644,7 +1654,7 @@ section.resume-section .resume-section-content {
 
 .hero-highlight strong {
   display: block;
-  color: var(--portfolio-primary);
+  color: var(--portfolio-link);
   font-size: 1.45rem;
   line-height: 1;
 }
@@ -1683,6 +1693,19 @@ section.resume-section .resume-section-content {
   align-items: baseline;
   gap: 0.55rem;
   line-height: 1.55;
+}
+
+.skills-grid svg {
+  flex: none;
+}
+
+.award-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.award-list svg {
+  margin-inline-end: 0.6em;
 }
 
 @media (max-width: 767px) {
@@ -1907,15 +1930,11 @@ section.resume-section .resume-section-content {
 }
 
 .project-card-meta {
-  color: var(--portfolio-accent);
+  color: var(--portfolio-accent-text);
   font-size: 0.82rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
-}
-
-:global(html[data-theme="dark"]) .project-card .project-card-meta {
-  color: #5eead4;
 }
 
 .project-media {
@@ -2070,12 +2089,25 @@ section.resume-section .resume-section-content {
   object-fit: contain;
 }
 
+.dev-icons svg {
+  max-width: 100%;
+}
+
 :global(html[data-theme="dark"]) .contact-form input,
 :global(html[data-theme="dark"]) .contact-form textarea,
 :global(html[data-theme="dark"]) .language-options {
   background: var(--dark-theme-input-background-color);
   border-color: var(--dark-theme-input-border-color);
   color: var(--dark-theme-input-font-color);
+}
+
+:global(html[data-theme="dark"]) .contact-form ::placeholder {
+  color: var(--dark-theme-muted-color);
+  opacity: 1;
+}
+
+:global(html[data-theme="dark"]) .error-msg {
+  color: #ff9e97;
 }
 
 :global(html[data-theme="dark"]) .language-options button {

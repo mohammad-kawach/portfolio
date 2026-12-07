@@ -1,6 +1,6 @@
 ---
 import styles from "../styles/Portfolio.module.css";
-import personal from "../assets/img/profile-pic.png";
+import Portrait from "./Portrait.astro";
 import Localized from "./Localized.astro";
 import ThemeToggler from "./ThemeToggler.astro";
 import { translatedAttribute, type TranslationKey } from "../i18n";
@@ -31,17 +31,7 @@ const navItems = [
       <bdi dir="ltr">Mohammad Kawash</bdi>
     </span>
     <span class:list={[styles["d-none"], styles["d-lg-block"]]}>
-      <img
-        class:list={[
-          styles["img-fluid"],
-          styles["img-profile"],
-          styles["rounded-circle"],
-          styles["mx-auto"],
-          styles["mb-2"],
-        ]}
-        src={personal.src}
-        {...translatedAttribute("alt", "profilePhotoAlt")}
-      />
+      <Portrait />
     </span>
   </a>
   <button

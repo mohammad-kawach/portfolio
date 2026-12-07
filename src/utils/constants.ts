@@ -1,3 +1,14 @@
+import {
+  faGithub,
+  faLinkedinIn,
+  faTelegram,
+  faWhatsapp,
+} from "@fortawesome/free-brands-svg-icons";
+import {
+  faCode,
+  faFileLines,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
 import type { ContentLabel, TranslationKey } from "../i18n";
 import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
 import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
@@ -7,35 +18,35 @@ import monkeyReisekosten from "../assets/img/portfolio/monkey-reisekosten.png";
 export const socialIcons = [
   {
     href: "https://drive.google.com/file/d/1Y8QL9BeriG5UOwhpvviAQ7f9-48KTod-/view?usp=sharing",
-    iconClass: "fas fa-file-alt",
+    icon: faFileLines,
     label: { label: "Resume" },
   },
   {
     href: "https://www.linkedin.com/in/mohammad-kawach/",
-    iconClass: "fab fa-linkedin-in",
+    icon: faLinkedinIn,
     label: "LinkedIn",
   },
   {
     href: "https://github.com/mohammad-kawach/",
-    iconClass: "fab fa-github",
+    icon: faGithub,
     label: "GitHub",
   },
   {
     href: "https://telegram.me/Mohammad_Kawash",
-    iconClass: "fab fa-telegram",
+    icon: faTelegram,
     label: "Telegram",
   },
   {
     href: "https://wa.me/+963954250979",
-    iconClass: "fab fa-whatsapp",
+    icon: faWhatsapp,
     label: "WhatsApp",
   },
   {
     href: "https://www.codewars.com/users/mohammad-kawash",
-    iconClass: "fas fa-code",
+    icon: faCode,
     label: "Codewars",
   },
-] satisfies { href: string; iconClass: string; label: ContentLabel }[];
+] satisfies { href: string; icon: IconDefinition; label: ContentLabel }[];
 
 type ExperienceProject = {
   NAME: TranslationKey;

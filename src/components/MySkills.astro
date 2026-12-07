@@ -1,6 +1,8 @@
 ---
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import styles from "../styles/Portfolio.module.css";
 import type { ContentLabel, TranslationKey } from "../i18n";
+import Icon from "./Icon.astro";
 import Localized from "./Localized.astro";
 
 interface Props {
@@ -20,7 +22,7 @@ const { heading, skills } = Astro.props;
   <ul class:list={[styles["mb-0"], styles["skills-grid"]]} role="list">
     {skills.map((skill) => (
       <li>
-        <i class="fas fa-check" aria-hidden="true"></i>
+        <Icon icon={faCheck} />
         {typeof skill === "string" ? (
           <bdi>{skill}</bdi>
         ) : (

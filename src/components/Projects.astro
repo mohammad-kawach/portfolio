@@ -1,11 +1,8 @@
 ---
 import styles from "../styles/Portfolio.module.css";
 import Localized from "./Localized.astro";
-import {
-  translatedAttribute,
-  type ContentLabel,
-  type TranslationKey,
-} from "../i18n";
+import ProjectScreenshot from "./ProjectScreenshot.astro";
+import { type ContentLabel, type TranslationKey } from "../i18n";
 import monkeyOfficeDashboard from "../assets/img/portfolio/monkey-office-dashboard.png";
 import monkeyOfficeProjects from "../assets/img/portfolio/monkey-office-projects.png";
 import monkeyOfficeSales from "../assets/img/portfolio/monkey-office-sales.png";
@@ -127,11 +124,7 @@ const projects: Project[] = [
               ]}
             >
               {project.images.map((image) => (
-                <img
-                  src={image.src}
-                  {...translatedAttribute("alt", project.alt)}
-                  loading="lazy"
-                />
+                <ProjectScreenshot image={image} description={project.alt} />
               ))}
             </div>
           )}

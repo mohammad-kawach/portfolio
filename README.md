@@ -54,7 +54,7 @@ The dev server and production build transpile TypeScript. Run `npm run check` to
 ## How the site works
 
 1. **Build.** Astro uses file-based routing. `src/pages/index.astro` builds the single `/` route. Its layout supplies the document shell, English metadata, favicon, fonts, and icon stylesheet. Code between the `---` fences in `.astro` files runs as Astro renders the HTML. The main copy, section anchors, project markup, and external links are present in `dist/index.html`. [Astro pages](https://docs.astro.build/en/basics/astro-pages/) · [Astro components](https://docs.astro.build/en/basics/astro-components/)
-2. **Browser.** The page’s processed `<script>` initializes the TypeScript modules for theme and language, navigation, and the contact form. These modules update the existing DOM. CSS Modules generate scoped class names for the portfolio and theme toggle. Astro includes imported portraits, project images, and icons in the build output with resolved asset URLs. [Client-side scripts](https://docs.astro.build/en/guides/client-side-scripts/) · [CSS Modules in Astro](https://docs.astro.build/en/guides/styling/#css-modules) · [Astro images](https://docs.astro.build/en/guides/images/)
+2. **Browser.** The page’s processed `<script>` initializes the TypeScript modules for theme and language, navigation, and the contact form. These modules update the existing DOM. CSS Modules generate scoped class names for the portfolio and theme toggle. Astro builds responsive WebP variants of the portrait and project screenshots with explicit dimensions. The portrait loads eagerly and screenshots load near the viewport. The primary fonts are served from the site and icons are rendered inline in the static HTML. [Client-side scripts](https://docs.astro.build/en/guides/client-side-scripts/) · [CSS Modules in Astro](https://docs.astro.build/en/guides/styling/#css-modules) · [Astro images](https://docs.astro.build/en/guides/images/)
 3. **Navigation.** The desktop sidebar links to sections on the same page. On mobile, the toggle updates `aria-expanded` and the menu’s `data-open` attribute. Selecting a section, clicking outside, or pressing Escape closes the mobile menu.
 4. **Theme.** Automatic is the default. The page reads the system's `prefers-color-scheme` and applies it before the first paint. The browser stores the applied value under `theme` and the setting mode under `themeMode`. In automatic mode the page updates when the system changes. Using the sun/moon switch sets a manual preference that persists across visits. A saved `light` or `dark` setting from an earlier version is treated as manual. Clear both keys for this origin to restore automatic mode. [System color scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) · [Browser local storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
 5. **Language.** On the first visit, the page chooses the first supported language from the browser's preference list and stores `en`, `de`, or `ar` in the `language` key. Regional settings such as `de-DE` and `ar-SY` match their base language. English is the fallback and the build-time language. The floating selector shows **English**, **Deutsch**, and **العربية** in their own languages. Manual choices persist, and switching updates the document's language and direction without clearing form inputs. Click or tap outside the language menu to dismiss it. Arabic mirrors the layout, with the desktop sidebar on the right. [Browser language preferences](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/languages) · [HTML text direction](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir)
@@ -73,6 +73,7 @@ The dev server and production build transpile TypeScript. Run `npm run check` to
 | `public/social-preview.png` | The 1200 × 630 social sharing image, served at `/social-preview.png`. |
 | `src/components/Navigation.astro`, `Language.astro`, `ThemeToggler.astro` | Sidebar and mobile menu, language selector, and sun/moon theme control. |
 | `src/components/About.astro`, `SocialIcons.astro`, `CodewarsBadge.astro` | Hero, portrait, highlight cards, project and email actions, profile links, and badge. |
+| `src/components/Portrait.astro`, `ProjectScreenshot.astro`, `Icon.astro` | Responsive image sizes and loading hints, translated image descriptions, and inline icon markup. |
 | `src/components/Experience.astro`, `ExperienceCompany.astro` | Employment history and per-employer locations, dates, documents, project links, and screenshot galleries. |
 | `src/components/Projects.astro` | Featured project cards for InfluenceNet Mini / Power Index Learning, MonKey Office, and MonKey Reisekosten. Cards use either a CSS illustration or screenshots. |
 | `src/components/Education.astro`, `MastersDegree.astro`, `BachelorsDegree.astro` | Master’s and bachelor’s degrees, university information, dates, and the master’s program link. |
@@ -85,6 +86,7 @@ The dev server and production build transpile TypeScript. Run `npm run check` to
 | `src/utils/constants.ts` | Social URLs and icons, experience records, skill groups, and workflow keys. |
 | `src/utils/emailjs.ts`, `src/env.d.ts`, `.env.example` | EmailJS public configuration, environment variable types, and local override template. |
 | `src/styles/Portfolio.module.css`, `src/components/ThemeToggler.module.css` | Layout, responsive breakpoints, theme colors, accessibility rules, and switch styling. |
+| `src/styles/fonts.css` | Self-hosted WOFF2 font declarations and fallback behavior while fonts load. |
 | `src/assets/img/`, `src/assets/icons/` | Favicon, portrait, project screenshots, and technology icons. |
 
 ## Edit and translate content
@@ -132,6 +134,11 @@ The versions below identify the major versions used by the project. `package-loc
 | --- | --- | --- |
 | `astro` 7 | Runtime and build framework. Resolves pages and components, prepares CSS and assets, and emits static HTML and browser bundles. | [Astro docs](https://docs.astro.build/en/) |
 | `@emailjs/browser` 5 | Browser SDK loaded on valid form submission. Sends the form values to an EmailJS template and returns the delivery request status. | [EmailJS SDK](https://www.emailjs.com/docs/sdk/send/) |
+| `@fontsource-variable/mulish` 5 | Supplies the variable Latin body font as a local WOFF2 asset. | [Mulish](https://fontsource.org/fonts/mulish) |
+| `@fontsource-variable/noto-sans-arabic` 5 | Supplies the local variable Arabic font for Arabic text. | [Noto Sans Arabic](https://fontsource.org/fonts/noto-sans-arabic) |
+| `@fontsource/saira-extra-condensed` 5 | Supplies the local 500 and 700 weight fonts for Latin headings. | [Saira Extra Condensed](https://fontsource.org/fonts/saira-extra-condensed) |
+| `@fortawesome/free-brands-svg-icons` 6 | Supplies social and technology brand icons as SVG paths rendered by Astro. | [Font Awesome SVG icons](https://docs.fontawesome.com/web/add-icons/bare-svg) |
+| `@fortawesome/free-solid-svg-icons` 6 | Supplies the language control, status, award, and skill icons as SVG paths rendered by Astro. | [Font Awesome SVG icons](https://docs.fontawesome.com/web/add-icons/bare-svg) |
 | `@astrojs/check` 0.9 | Development dependency that supplies diagnostics for `.astro` and TypeScript files through `astro check`. | [Astro check](https://docs.astro.build/en/reference/cli-reference/#astro-check) |
 | `typescript` 6 | Development dependency that provides type checking for component props, translation keys, config, and browser modules. The browser receives compiled JavaScript. | [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) |
 | `eslint` 10 | Development dependency that runs the source checks in `eslint.config.js`. | [ESLint configuration](https://eslint.org/docs/latest/use/configure/) |
@@ -142,11 +149,11 @@ The versions below identify the major versions used by the project. `package-loc
 
 | Browser resource or service | How it is used | Documentation |
 | --- | --- | --- |
-| Font Awesome Free 6.5.1 | Webfont stylesheet loaded via cdnjs with an integrity hash. Provides social, navigation, skill, and status icons. | [Font Awesome webfonts](https://docs.fontawesome.com/web/setup/host-yourself/webfonts) |
-| Google Fonts | The layout requests Saira Extra Condensed, Muli, and Noto Sans Arabic. The portfolio CSS provides fallback font stacks. | [Google Fonts CSS API](https://developers.google.com/fonts/docs/getting_started) |
 | Codewars | `CodewarsBadge.astro` displays the public profile’s remote badge and links to the profile. | [Codewars profile badges](https://www.codewars.com/users/mohammad-kawash/badges) |
 | Bootstrap-style CSS | The checked-in stylesheet supplies the grid, spacing, navigation, and responsive utility rules used by the markup. Astro serves this stylesheet as project CSS. | [Bootstrap breakpoints](https://getbootstrap.com/docs/5.3/layout/breakpoints/) |
 | Vercel | Hosts the existing public portfolio URL. The Astro build can also be served by a generic static host. | [Deploy Astro to Vercel](https://docs.astro.build/en/guides/deploy/vercel/) |
+
+The inline icons are from Font Awesome Free by Fonticons, Inc. [Font Awesome Free license](https://fontawesome.com/license/free)
 
 The skills and project cards also name technologies such as React, Laravel, Python, and NumPy as portfolio content. The package table describes the site itself.
 
@@ -162,6 +169,8 @@ npm run preview
 
 Check the output at the preview address Astro prints. Confirm the named sections and images render, the mobile menu opens and closes, and the theme and language persist after reload. In a fresh browser session, try German with a dark system theme. Select Arabic and confirm the sidebar and language menu mirror correctly at desktop and mobile widths. Switch languages while the contact form has input and confirm the values stay in place. Check empty, invalid, and valid form states. Use a test EmailJS account or intercept the request to verify pending, success, and failure states without contacting the portfolio inbox.
 
+Run Lighthouse against the production preview using the same preset and throttling for each comparison. Check mobile and desktop, focusing on LCP, CLS, and bytes transferred. Review heading order and contrast in both themes. Browser settings and network conditions affect the lab scores. [Lighthouse performance scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring) · [Optimizing layout shifts](https://web.dev/articles/optimize-cls)
+
 For Vercel, import the repository, select the Astro framework preset, and set Node.js to the **24.x** major. Use `npm run build` for the build command and `dist` for the output directory if Vercel requests overrides. Set any EmailJS overrides in the environment for the deployment you want to test, then redeploy. For another static host, publish the contents of `dist/` and serve `index.html` at the site root. The static output contains the HTML, bundled scripts, styles, and local assets. [Astro on Vercel](https://docs.astro.build/en/guides/deploy/vercel/) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 
 ## Troubleshooting
@@ -175,4 +184,4 @@ For Vercel, import the repository, select the Astro framework preset, and set No
 | The site reopens with a saved theme or language | Change the preference through the UI or clear the `theme`, `themeMode`, and `language` keys for that origin in browser storage. |
 | Copy stays in English after choosing German | Check that the key exists in all three dictionaries and the markup uses `Localized` or `translatedAttribute`. |
 | The contact form reports an error | Check all three EmailJS settings, the service and template in the dashboard, any origin restriction, and the request status in the browser’s Network panel. Restart dev or rebuild after editing settings. |
-| Fonts, web icons, or the badge fail to load | Check requests to Google Fonts, cdnjs, and Codewars in the Network panel. Local project screenshots and technology icons are served from the Astro build. |
+| An image, a font, or the Codewars badge fails to load | Check the site's `/_astro/` requests and the external badge request to Codewars in the browser's Network panel. |

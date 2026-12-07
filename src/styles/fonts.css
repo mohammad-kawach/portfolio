@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Mulish";
+  src: url("@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Saira Extra Condensed";
+  src: url("@fontsource/saira-extra-condensed/files/saira-extra-condensed-latin-500-normal.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Saira Extra Condensed";
+  src: url("@fontsource/saira-extra-condensed/files/saira-extra-condensed-latin-700-normal.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}

@@ -1,5 +1,7 @@
 ---
+import { faLanguage } from "@fortawesome/free-solid-svg-icons";
 import styles from "../styles/Portfolio.module.css";
+import Icon from "./Icon.astro";
 import {
   defaultLanguage,
   selectableLanguages,
@@ -15,7 +17,7 @@ import {
     aria-controls="language-options"
     {...translatedAttribute("aria-label", "LanguageSelector")}
   >
-    <i class="fa-solid fa-language fa-2x" aria-hidden="true"></i>
+    <Icon icon={faLanguage} size={2} />
   </button>
   <div class={styles["language-options"]} id="language-options" hidden>
     {selectableLanguages.map(({ code, label, direction }) => (

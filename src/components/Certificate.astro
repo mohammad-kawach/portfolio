@@ -19,11 +19,11 @@ const { certificateName, certificateSource, description, certificateURL } =
     <h3 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
       {certificateName}
     </h3>
-    <h5
+    <div
       class:list={[styles.subheading, styles["mb-2"], styles["text-primary"]]}
     >
       {certificateSource}
-    </h5>
+    </div>
 
     <p>{description}</p>
     <a

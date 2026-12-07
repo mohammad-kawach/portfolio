@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import personal from "../assets/img/profile-pic.png";
+import { translatedAttribute } from "../i18n";
+import styles from "../styles/Portfolio.module.css";
+---
+
+<Image
+  src={personal}
+  width={160}
+  widths={[160, 320, 480]}
+  sizes="160px"
+  format="webp"
+  quality={84}
+  loading="eager"
+  fetchpriority="high"
+  class:list={[
+    styles["img-fluid"],
+    styles["img-profile"],
+    styles["rounded-circle"],
+    styles["mx-auto"],
+    styles["mb-2"],
+  ]}
+  {...translatedAttribute("alt", "profilePhotoAlt")}
+/>

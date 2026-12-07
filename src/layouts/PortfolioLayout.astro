@@ -1,11 +1,22 @@
 ---
+import { getImage } from "astro:assets";
+import bodyFont from "@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2?url";
+import subheadingFont from "@fontsource/saira-extra-condensed/files/saira-extra-condensed-latin-500-normal.woff2?url";
+import headingFont from "@fontsource/saira-extra-condensed/files/saira-extra-condensed-latin-700-normal.woff2?url";
 import favicon from "../assets/img/favicon.ico?url";
 import portrait from "../assets/img/profile-pic.png";
 import { defaultLanguage } from "../i18n";
+import "../styles/fonts.css";
 import "../styles/Portfolio.module.css";
 
 const canonical = new URL("/", Astro.site);
 const socialImage = new URL("/social-preview.png", canonical);
+const profileImage = await getImage({
+  src: portrait,
+  width: 320,
+  format: "webp",
+  quality: 84,
+});
 const title = "Mohammad Kawash Portfolio";
 const description =
   "Portfolio of Mohammad Kawash, a full-stack software developer building maintainable web and business software.";
@@ -20,7 +31,7 @@ const profileSchema = {
     name: "Mohammad Kawash",
     jobTitle: "Full-Stack Software Developer",
     url: canonical.href,
-    image: new URL(portrait.src, canonical).href,
+    image: new URL(profileImage.src, canonical).href,
   },
 };
 ---
@@ -29,8 +40,30 @@ const profileSchema = {
 <html lang={defaultLanguage} dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <!-- Font Awesome Free icons by Fonticons, Inc. https://fontawesome.com/license/free -->
     <link rel="icon" type="image/x-icon" href={favicon} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href={bodyFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={headingFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={subheadingFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#a94f2e" />
     <link rel="canonical" href={canonical.href} />
@@ -70,25 +103,6 @@ const profileSchema = {
       }
       document.documentElement.dataset.theme = theme;
     </script>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
   </head>
   <body id="page-top">
     <slot />

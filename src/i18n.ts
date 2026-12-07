@@ -52,9 +52,11 @@ export const translatedAttributes = [
   "title",
 ] as const;
 
-export function translatedAttribute(
-  attribute: (typeof translatedAttributes)[number],
-  key: TranslationKey,
-) {
-  return { [attribute]: translate(key), [`data-i18n-${attribute}`]: key };
+export function translatedAttribute<
+  A extends (typeof translatedAttributes)[number],
+>(attribute: A, key: TranslationKey) {
+  return {
+    [attribute]: translate(key),
+    [`data-i18n-${attribute}`]: key,
+  } as Record<A | `data-i18n-${A}`, string>;
 }

@@ -1,4 +1,25 @@
 ---
+import {
+  faCss3Alt,
+  faGit,
+  faGithub,
+  faHtml5,
+  faJava,
+  faLess,
+  faNodeJs,
+  faNpm,
+  faPhp,
+  faPython,
+  faReact,
+  faSass,
+  faSquareJs,
+  faWordpress,
+} from "@fortawesome/free-brands-svg-icons";
+import {
+  faDatabase,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
+import Icon from "./Icon.astro";
 import styles from "../styles/Portfolio.module.css";
 import typescript from "../assets/icons/typescript.svg";
 import bootstrap from "../assets/icons/bootstrap.png";
@@ -15,32 +36,32 @@ type Tool = {
   label: string;
   itemClass?: string;
 } & (
-  | { iconClass: string; image?: never }
+  | { icon: IconDefinition; image?: never }
   | { image: ImageMetadata; imageClass?: string }
 );
 
 const tools: Tool[] = [
-  { label: "HTML5", iconClass: "fab fa-html5" },
-  { label: "CSS3", iconClass: "fab fa-css3-alt" },
-  { label: "JavaScript", iconClass: "fab fa-js-square" },
+  { label: "HTML5", icon: faHtml5 },
+  { label: "CSS3", icon: faCss3Alt },
+  { label: "JavaScript", icon: faSquareJs },
   { label: "TypeScript", image: typescript },
-  { label: "React", iconClass: "fab fa-react" },
+  { label: "React", icon: faReact },
   { label: "Next.js", image: nextjs, imageClass: styles["nextjs-icon"] },
   { label: "Redux", image: redux },
   { label: "Material UI", image: mui, itemClass: styles["tool-icon"] },
-  { label: "Node.js", iconClass: "fab fa-node-js" },
+  { label: "Node.js", icon: faNodeJs },
   { label: "Bootstrap", image: bootstrap },
   { label: "Tailwind CSS", image: tailwind },
-  { label: "Sass", iconClass: "fab fa-sass" },
-  { label: "Less", iconClass: "fab fa-less" },
-  { label: "WordPress", iconClass: "fab fa-wordpress" },
-  { label: "npm", iconClass: "fab fa-npm" },
-  { label: "Java", iconClass: "fab fa-java" },
-  { label: "Databases", iconClass: "fas fa-database" },
-  { label: "PHP", iconClass: "fab fa-php" },
-  { label: "GitHub", iconClass: "fab fa-github" },
-  { label: "Git", iconClass: "fab fa-git" },
-  { label: "Python", iconClass: "fab fa-python" },
+  { label: "Sass", icon: faSass },
+  { label: "Less", icon: faLess },
+  { label: "WordPress", icon: faWordpress },
+  { label: "npm", icon: faNpm },
+  { label: "Java", icon: faJava },
+  { label: "Databases", icon: faDatabase },
+  { label: "PHP", icon: faPhp },
+  { label: "GitHub", icon: faGithub },
+  { label: "Git", icon: faGit },
+  { label: "Python", icon: faPython },
   { label: "C++", image: cpp },
   { label: "Linux", image: linux },
   { label: "MySQL", image: mysql },
@@ -70,9 +91,17 @@ const tools: Tool[] = [
       aria-label={tool.label}
     >
       {tool.image ? (
-        <img class={tool.imageClass} src={tool.image.src} alt={tool.label} />
+        <img
+          class={tool.imageClass}
+          src={tool.image.src}
+          width={tool.image.width}
+          height={tool.image.height}
+          alt={tool.label}
+          loading="lazy"
+          decoding="async"
+        />
       ) : (
-        <i class={tool.iconClass} aria-hidden="true"></i>
+        <Icon icon={tool.icon} />
       )}
     </li>
   ))}

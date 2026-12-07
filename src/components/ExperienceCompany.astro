@@ -1,7 +1,7 @@
 ---
 import styles from "../styles/Portfolio.module.css";
 import Localized from "./Localized.astro";
-import { translatedAttribute } from "../i18n";
+import ProjectScreenshot from "./ProjectScreenshot.astro";
 import type { ExperienceEntry } from "../utils/constants";
 
 interface Props {
@@ -25,7 +25,7 @@ const projectLink =
     </h3>
     {experience.LOCATION && (
       <Localized
-        as="h5"
+        as="div"
         class={`${styles.subheading} ${styles["mb-2"]} ${styles["text-primary"]}`}
         message={experience.LOCATION}
       />
@@ -70,11 +70,7 @@ const projectLink =
             {project.IMAGES && project.IMAGES.length > 0 && (
               <div class={styles["experience-project-images"]}>
                 {project.IMAGES.map((image) => (
-                  <img
-                    src={image.src}
-                    {...translatedAttribute("alt", project.ALT)}
-                    loading="lazy"
-                  />
+                  <ProjectScreenshot image={image} description={project.ALT} />
                 ))}
               </div>
             )}

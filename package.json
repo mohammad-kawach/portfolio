@@ -17,6 +17,11 @@
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
+    "@fontsource-variable/mulish": "^5.3.1",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
+    "@fontsource/saira-extra-condensed": "^5.3.1",
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "astro": "^7.4.14"
   },
   "devDependencies": {

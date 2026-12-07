@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import { translatedAttribute, type TranslationKey } from "../i18n";
+
+interface Props {
+  image: ImageMetadata;
+  description: TranslationKey;
+}
+
+const { image, description } = Astro.props;
+---
+
+<Image
+  src={image}
+  width={480}
+  widths={[160, 240, 320, 480, 720]}
+  sizes="auto, (max-width: 767px) calc(100vw - 2rem), 360px"
+  format="webp"
+  quality={82}
+  loading="lazy"
+  {...translatedAttribute("alt", description)}
+/>
