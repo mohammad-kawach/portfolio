@@ -1,15 +1,12 @@
-import {
-  faGithub,
-  faLinkedinIn,
-  faTelegram,
-  faWhatsapp,
-} from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
 import { faCode, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import type { ContentLabel, TranslationKey } from "../i18n";
 import { productCaseStudies } from "./projects";
 
 export const resumeUrl =
   "https://drive.google.com/file/d/1Y8QL9BeriG5UOwhpvviAQ7f9-48KTod-/view?usp=sharing";
+
+export const contactEmail = "mohammad@kawash.de";
 
 export const socialIcons = [
   {
@@ -21,16 +18,6 @@ export const socialIcons = [
     href: "https://github.com/mohammad-kawach/",
     icon: faGithub,
     label: "GitHub",
-  },
-  {
-    href: "https://telegram.me/Mohammad_Kawash",
-    icon: faTelegram,
-    label: "Telegram",
-  },
-  {
-    href: "https://wa.me/+963954250979",
-    icon: faWhatsapp,
-    label: "WhatsApp",
   },
   {
     href: "https://www.codewars.com/users/mohammad-kawash",

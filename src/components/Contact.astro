@@ -1,7 +1,10 @@
 ---
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import styles from "../styles/Portfolio.module.css";
+import { contactEmail } from "../utils/constants";
 import Localized from "./Localized.astro";
 import ContactForm from "./ContactForm.astro";
+import Icon from "./Icon.astro";
 ---
 
 <section class={styles["resume-section"]} id="contact">
@@ -13,5 +16,12 @@ import ContactForm from "./ContactForm.astro";
     />
     <Localized as="p" class={styles["section-intro"]} message="sendMeMessage" />
     <ContactForm />
+    <a
+      class:list={[styles["icon-link"], styles["contact-email-link"]]}
+      href={`mailto:${contactEmail}`}
+    >
+      <Icon icon={faEnvelope} />
+      <bdi dir="ltr">{contactEmail}</bdi>
+    </a>
   </div>
 </section>

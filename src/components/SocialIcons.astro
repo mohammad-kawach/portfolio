@@ -13,14 +13,13 @@ import Icon from "./Icon.astro";
   {socialIcons.map((socialIcon) => (
     <li>
       <a
-        class={styles["social-icon"]}
+        class={styles["icon-link"]}
         href={socialIcon.href}
         rel="noreferrer"
         target="_blank"
-        aria-label={socialIcon.label}
-        title={socialIcon.label}
       >
         <Icon icon={socialIcon.icon} />
+        <bdi>{socialIcon.label}</bdi>
       </a>
     </li>
   ))}
