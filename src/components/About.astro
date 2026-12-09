@@ -33,8 +33,11 @@ const heroMeta = ["BasedInText", "CurrentRoleText"] as const;
           </span>
           <div class="info">
             <h1 class={`${styles["theme-heading"]} ${styles["mb-0"]}`}>
-              <bdi dir="ltr">
-                Mohammad <span class={styles["text-primary"]}>Kawash</span>
+              <bdi>
+                <Localized message="firstName" />{" "}<Localized
+                  class={styles["text-primary"]}
+                  message="lastName"
+                />
               </bdi>
             </h1>
             <Localized

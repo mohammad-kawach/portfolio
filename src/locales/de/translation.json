@@ -1,5 +1,7 @@
 {
   "About": "Über",
+  "firstName": "Mohammad",
+  "lastName": "Kawash",
   "profession": "Softwareingenieur",
   "emailMe": "E-Mail senden",
   "aboutMe": "Ich entwickle und pflege Software von der Benutzeroberfläche über das Backend bis zur Datenbank. Dazu gehören Programme für Buchhaltung und Reisekosten, Webanwendungen und selbst implementierte Modelle für maschinelles Lernen.",
